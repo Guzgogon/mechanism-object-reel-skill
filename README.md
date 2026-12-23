@@ -29,6 +29,9 @@ Panduan koreksi hasil ada di [`muse/MULAI-DI-SINI.md`](muse/MULAI-DI-SINI.md).
 | [`muse/MUSE-PROMPT.txt`](muse/MUSE-PROMPT.txt) | Prompt ringkas siap tempel ke Muse |
 | [`muse/MUSE-SKILL.md`](muse/MUSE-SKILL.md) | Versi skill Muse yang lebih lengkap |
 | [`muse/MULAI-DI-SINI.md`](muse/MULAI-DI-SINI.md) | Alur uji dan cara mengoreksi hasil |
+| [`muse/SKILL-BELAJAR.md`](muse/SKILL-BELAJAR.md) | Lapisan belajar: delapan kriteria lulus, tabel diagnosis, cara menaikkan koreksi menjadi aturan |
+| [`muse/PELAJARAN.md`](muse/PELAJARAN.md) | Catatan kegagalan yang sudah tercatat, dengan status dugaan/terbukti |
+| [`muse/kartu/`](muse/kartu/README.md) | Kartu topik siap pakai: ratchet wrench, gembok pin tumbler, gear pump |
 | [`references/KATALOG-REFERENSI.md`](references/KATALOG-REFERENSI.md) | 100 ide video, bentuk visual, gaya, dan format |
 | [`references/BEDAH-REFERENSI.md`](references/BEDAH-REFERENSI.md) | Bedah struktur Reels referensi dan batas pengamatan |
 | [`design-only/blender/`](design-only/blender) | Rancangan MCP Blender, setup, dan scene gear pump |

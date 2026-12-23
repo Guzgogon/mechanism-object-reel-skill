@@ -156,6 +156,10 @@ Subtitle:
 - [ ] Opening dan ending dapat disambung untuk loop.
 - [ ] Merek/logo referensi tidak digunakan.
 
+## Sesudah hasil pertama
+
+Hasil pertama hampir selalu meleset pada hal yang sama: jumlah bagian berubah, kamera berputar sendiri, atau teks liar muncul. Baca [`SKILL-BELAJAR.md`](SKILL-BELAJAR.md) untuk delapan kriteria lulus, tabel diagnosis, dan cara mencatat pelajaran; kartu topik siap pakai ada di [`kartu/`](kartu/README.md).
+
 ## Gaya jawaban
 
 Mulai langsung dengan video atau paket produksi. Jangan menjelaskan proses berpikir. Jika informasi teknis kurang, tandai asumsi secara singkat, lalu lanjutkan dengan versi yang paling masuk akal. Jangan meminta klarifikasi untuk hal yang bisa dipilih secara aman.
