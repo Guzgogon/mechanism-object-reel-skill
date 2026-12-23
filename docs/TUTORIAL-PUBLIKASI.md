@@ -1,43 +1,67 @@
-# Tutorial Publikasi ke GitHub
+# Publikasi ke GitHub — status dan cara memperbarui
 
-Status awal:
+## Status saat ini
 
 - Repositori: `Guzgogon/mechanism-object-reel-skill`
-- Visibilitas: **private**
-- Isi proyek: sudah siap
-- Commit: **belum ada**
-- Push: **belum dilakukan**
+- Visibilitas: **publik** (diubah dari private lewat Settings → Danger Zone pada 23 Desember 2026)
+- Branch default: `main`
+- Commit: `a0e1969` — "Add mechanism object reel skill"
+- Push: **selesai**; `main` lokal meng-tracks `origin/main`
+- Jumlah commit di GitHub: 1
+- GitHub Pages: belum diaktifkan
 
-Selesaikan dengan urutan berikut.
+Tautan repositori: https://github.com/Guzgogon/mechanism-object-reel-skill
 
 ---
 
-## Bagian 1 — Ubah repositori menjadi publik
+## Bagian 1 — Memperbarui isi repositori
 
-1. Buka tautan ini di browser dan pastikan Anda masuk sebagai **Guzgogon**:
+Setiap perubahan setelah commit pertama memakai alur yang sama.
 
-   https://github.com/Guzgogon/mechanism-object-reel-skill/settings
-
-2. Di halaman Settings, cari bagian **Danger Zone**.
-3. Klik **Change repository visibility**.
-4. Pilih **Change visibility**.
-5. Pilih **Make public**.
-6. GitHub akan meminta konfirmasi. Ketik nama repositori yang diminta. Jika kolomnya meminta nama singkat, gunakan:
+1. Ubah atau tambah berkas lewat tampilan **Files** di FreeMilk, atau minta agen mengerjakannya.
+2. Di atas kolom pesan, ketuk bilah yang menunjukkan jumlah baris berubah.
+3. Isi pesan commit yang singkat dan spesifik, misalnya:
 
    ```text
-   mechanism-object-reel-skill
+   Perbarui katalog referensi
    ```
 
-   Jika kolomnya meminta nama lengkap, gunakan:
+4. Ketuk **Commit**.
+5. Buka **Files**, ketuk tombol **branch** di bagian bawah, lalu pilih **Push**.
+6. Muat ulang halaman repositori di GitHub untuk memastikan perubahan muncul.
 
-   ```text
-   Guzgogon/mechanism-object-reel-skill
-   ```
+Jangan mencampur beberapa perubahan yang tidak berhubungan dalam satu commit. Satu commit, satu maksud.
 
-7. Centang pernyataan bahwa Anda memahami konsekuensinya.
-8. Klik tombol konfirmasi **I understand, make this repository public**.
+---
 
-Jika GitHub meminta verifikasi tambahan atau login ulang, selesaikan verifikasi tersebut. Perubahan visibilitas hanya bisa dilakukan oleh pemilik repositori.
+## Bagian 2 — Memeriksa hasil
+
+Buka https://github.com/Guzgogon/mechanism-object-reel-skill lalu periksa:
+
+- [x] Repositori dapat dibuka tanpa login.
+- [x] README tampil di halaman utama.
+- [x] Folder `muse`, `references`, `design-only`, `docs`, dan `archive` tersedia.
+- [x] `index.html` ada di root.
+- [x] Riwayat commit menunjukkan pesan `Add mechanism object reel skill`.
+- [x] Branch `main` adalah branch default.
+- [ ] Tidak ada file `.env`, API key, token, atau data pribadi.
+
+Pemeriksaan terakhir dilakukan setiap kali menambah berkas baru: repo ini publik, jadi apa pun yang di-commit langsung terlihat. Isinya saat ini hanya teks, prompt, katalog, dan rancangan kode tanpa kredensial.
+
+---
+
+## Bagian 3 — Mengubah visibilitas lagi (arsip)
+
+Langkah berikut sudah pernah dijalankan untuk menjadikan repo ini publik. Simpan sebagai rujukan bila nanti perlu dikembalikan ke private atau diubah lagi.
+
+1. Buka https://github.com/Guzgogon/mechanism-object-reel-skill/settings
+2. Gulir ke bagian **Danger Zone**.
+3. Klik **Change repository visibility** → **Change visibility**.
+4. Pilih **Make public** atau **Make private**.
+5. Selesaikan konfirmasi GitHub: centang **I want to make this repository public** (atau padanannya untuk private), lalu **I have read and understand these effects**, lalu tombol konfirmasi terakhir.
+6. Jika GitHub meminta verifikasi tambahan atau login ulang, selesaikan verifikasi tersebut. Perubahan visibilitas hanya bisa dilakukan oleh pemilik repositori.
+
+Catatan: mengubah repo menjadi publik tidak sepenuhnya bisa dibatalkan. Setelah publik, orang lain dapat melihat, mengunduh, dan membuat fork; fork yang sudah dibuat tetap ada meskipun repo kemudian dikembalikan ke private.
 
 ### Jika menu tidak terlihat di ponsel
 
@@ -47,100 +71,31 @@ Jika GitHub meminta verifikasi tambahan atau login ulang, selesaikan verifikasi 
 
 ---
 
-## Bagian 2 — Commit dari FreeMilk
-
-Repositori yang publik tetapi belum memiliki commit akan tetap terlihat kosong.
-
-1. Kembali ke chat proyek **Mechanism Object Reel** di FreeMilk.
-2. Di atas kolom pesan, cari bilah yang menunjukkan jumlah baris berubah.
-3. Ketuk bilah tersebut untuk membuka layar **Commit**.
-4. Isi pesan commit:
-
-   ```text
-   Add mechanism object reel skill
-   ```
-
-5. Deskripsi tambahan bersifat opsional. Contoh:
-
-   ```text
-   Muse prompt, mechanism video skill, reference catalog, and Blender design notes.
-   ```
-
-6. Ketuk **Commit**.
-
-Jika bilah perubahan tidak terlihat, buka **Project Details** atau tampilan **Files** terlebih dahulu.
-
----
-
-## Bagian 3 — Push ke GitHub
-
-1. Setelah commit berhasil, buka tampilan **Files**.
-2. Di bagian bawah, ketuk tombol **branch**.
-3. Pilih **Push**.
-4. Tunggu hingga proses selesai.
-5. Buka repositori di GitHub dan muat ulang halaman.
-
-Setelah halaman GitHub dimuat ulang, pastikan branch yang terlihat adalah `main` dan isi repositori sudah muncul. Jika halaman masih kosong, periksa kembali apakah commit sudah benar-benar dibuat di FreeMilk.
-
-Repositori yang benar akan menampilkan:
-
-```text
-README.md
-SKILL.md
-muse/
-references/
-design-only/
-archive/
-```
-
----
-
-## Bagian 4 — Periksa hasil
-
-Buka:
-
-https://github.com/Guzgogon/mechanism-object-reel-skill
-
-Periksa:
-
-- [ ] Repositori dapat dibuka tanpa login.
-- [ ] README tampil di halaman utama.
-- [ ] Folder `muse`, `references`, dan `design-only` tersedia.
-- [ ] Tidak ada file `.env`, API key, token, atau data pribadi.
-- [ ] Riwayat commit menunjukkan pesan `Add mechanism object reel skill`.
-- [ ] Branch `main` adalah branch default.
-
----
-
 ## Jika push gagal
 
-### “No commits yet”
+### "No commits yet"
 
-Commit belum dibuat. Ulangi Bagian 2.
+Commit belum dibuat. Ulangi Bagian 1.
 
-### “Rejected” atau “remote contains work”
+### "Rejected" atau "remote contains work"
 
-Repositori mungkin memiliki commit awal dari GitHub. Jangan memaksa push. Lakukan sinkronisasi terlebih dahulu:
+Remote punya commit yang belum ada di perangkat ini. Jangan memaksa push.
 
 1. Buka tombol branch di Files.
 2. Pilih **Pull** atau **Fetch** jika tersedia.
 3. Selesaikan konflik bila muncul.
 4. Push kembali.
 
-Jika antarmuka FreeMilk tidak menyediakan Pull, gunakan GitHub Desktop atau Git di komputer, lalu tarik perubahan sebelum push.
+Jika antarmuka FreeMilk tidak menyediakan Pull, gunakan GitHub Desktop atau Git di komputer, tarik perubahan, lalu push.
 
 ### Tidak menemukan tombol Push
 
-Pastikan:
-
-- Commit sudah berhasil.
-- Anda berada di branch `main`.
-- Remote `origin` mengarah ke `Guzgogon/mechanism-object-reel-skill`.
+Pastikan commit sudah berhasil, Anda berada di branch `main`, dan remote `origin` mengarah ke `Guzgogon/mechanism-object-reel-skill`.
 
 ---
 
 ## Catatan keamanan
 
-Repositori ini berisi teks, prompt, katalog, dan rancangan kode. Tidak ada API key atau kredensial di dalamnya. Setelah repositori menjadi publik, siapa pun dapat melihat, mengunduh, dan membuat salinan repositori. Jangan menambahkan kredensial ke file mana pun.
+Repositori ini berisi teks, prompt, katalog, dan rancangan kode. Tidak ada API key atau kredensial di dalamnya, dan tidak boleh ada yang ditambahkan kemudian. Repo bersifat publik: siapa pun dapat melihat, mengunduh, dan membuat salinan.
 
-Jika nanti ingin menambahkan lisensi, tambahkan file `LICENSE` secara terpisah dan pilih lisensi yang sesuai. Saat ini repositori belum memiliki lisensi eksplisit.
+Repositori belum memiliki lisensi eksplisit. Jika ingin mengizinkan penggunaan ulang dengan jelas, tambahkan berkas `LICENSE` dan pilih lisensi yang sesuai.
