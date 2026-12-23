@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mechanism &amp; Object Reel — paket skill video mekanisme</title>
+<meta name="description" content="Paket skill untuk membuat video vertikal tentang cara kerja mesin, mekanisme, alat, atau benda: naskah, storyboard, prompt, dan QC.">
+<meta name="theme-color" content="#f7f5f0">
+<style>
+  :root {
+    --paper: #f7f5f0;
+    --ink: #161b1c;
+    --muted: #5b6567;
+    --line: #e2ded4;
+    --teal: #1f8f9d;
+    --teal-soft: #2bb8c8;
+    --amber: #c99a12;
+    --card: #fffefb;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    letter-spacing: -0.005em;
+  }
+
+  .wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 22px 72px;
+  }
+
+  /* --- header: cutting mat --- */
+  .mat {
+    position: relative;
+    padding: 54px 0 34px;
+    background-color: #eef0ea;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(31,143,157,.14) 0 1px, transparent 1px 26px),
+      repeating-linear-gradient(90deg, rgba(31,143,157,.14) 0 1px, transparent 1px 26px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .mat::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(247,245,240,0) 35%, var(--paper) 100%);
+    pointer-events: none;
+  }
+
+  .mat .wrap { position: relative; z-index: 1; padding-bottom: 0; }
+
+  .eyebrow {
+    font: 600 11px/1 var(--mono);
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin: 0 0 14px;
+  }
+
+  h1 {
+    font-size: clamp(30px, 8.4vw, 46px);
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+    margin: 0 0 16px;
+    font-weight: 700;
+  }
+
+  h1 .amp { color: var(--teal); }
+
+  .lede {
+    margin: 0;
+    max-width: 44ch;
+    color: #3d4547;
+    font-size: 17px;
+  }
+
+  .lede strong { font-weight: 600; }
+
+  /* --- sections --- */
+  section { margin-top: 46px; }
+
+  h2 {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    font-size: 19px;
+    letter-spacing: -0.01em;
+    margin: 0 0 16px;
+    font-weight: 650;
+  }
+
+  h2 .num {
+    font: 600 11px/1 var(--mono);
+    letter-spacing: .1em;
+    color: var(--teal);
+    transform: translateY(-2px);
+  }
+
+  h3 {
+    font-size: 15px;
+    margin: 26px 0 8px;
+    font-weight: 650;
+  }
+
+  p { margin: 0 0 12px; }
+
+  a { color: var(--teal); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+
+  .note {
+    border-left: 3px solid var(--amber);
+    background: #fdf8e6;
+    padding: 12px 14px;
+    margin: 0 0 4px;
+    font-size: 14.5px;
+    color: #4a4530;
+    border-radius: 0 6px 6px 0;
+  }
+
+  /* --- steps --- */
+  ol.steps {
+    list-style: none;
+    counter-reset: step;
+    padding: 0;
+    margin: 0;
+  }
+
+  ol.steps li {
+    counter-increment: step;
+    position: relative;
+    padding: 0 0 14px 40px;
+    font-size: 15.5px;
+  }
+
+  ol.steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 1px;
+    width: 26px;
+    height: 26px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(31,143,157,.45);
+    border-radius: 50%;
+    font: 600 12px/1 var(--mono);
+    color: var(--teal);
+    background: var(--card);
+  }
+
+  /* --- code --- */
+  .code {
+    position: relative;
+    margin: 14px 0 6px;
+    border-radius: 10px;
+    background: #12211f;
+    border: 1px solid #1d3a37;
+    box-shadow: 0 1px 2px rgba(0,0,0,.12), 0 8px 24px -14px rgba(0,0,0,.5);
+    overflow: hidden;
+  }
+
+  .code pre {
+    margin: 0;
+    padding: 18px 16px;
+    overflow-x: auto;
+    color: #e6f2ef;
+    font: 13px/1.7 var(--mono);
+    tab-size: 2;
+  }
+
+  .code .copy {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    border: 1px solid #2f5651;
+    background: #1a302d;
+    color: #9fd3cb;
+    font: 600 10px/1 var(--mono);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: 7px 9px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  .code .copy:active { background: #22403c; }
+  .code .copy[data-done="1"] { color: #ffd23f; border-color: #6b5a1b; }
+
+  /* --- file list --- */
+  ul.files {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  ul.files li {
+    border-bottom: 1px solid var(--line);
+    padding: 13px 0;
+  }
+
+  ul.files a {
+    display: inline-block;
+    font: 13.5px/1.4 var(--mono);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(31,143,157,.35);
+    word-break: break-word;
+  }
+
+  ul.files p {
+    margin: 5px 0 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  /* --- principles --- */
+  ul.plain {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  ul.plain li {
+    position: relative;
+    padding: 0 0 9px 22px;
+    font-size: 15.5px;
+  }
+
+  ul.plain li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: .62em;
+    width: 7px;
+    height: 7px;
+    background: var(--teal-soft);
+    border-radius: 1px;
+  }
+
+  /* --- status --- */
+  .status {
+    display: grid;
+    gap: 10px;
+  }
+
+  .status article {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 15px;
+  }
+
+  .status h3 {
+    margin: 0 0 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .status p { margin: 0; font-size: 14.5px; color: var(--muted); }
+
+  .tag {
+    font: 600 9.5px/1 var(--mono);
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: #7a5b0d;
+    background: #fbf0cf;
+    border: 1px solid #ecdcae;
+    border-radius: 999px;
+    padding: 4px 7px;
+  }
+
+  .tag.ok { color: #1c6b62; background: #e2f2ef; border-color: #c1e2dc; }
+
+  footer {
+    margin-top: 52px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    color: #7b8385;
+    font-size: 13px;
+  }
+</style>
+</head>
+<body>
+
+<header class="mat">
+  <div class="wrap">
+    <p class="eyebrow">Paket skill · Muse AI</p>
+    <h1>Mechanism <span class="amp">&amp;</span> Object Reel</h1>
+    <p class="lede">Cara kerja mesin, mekanisme, alat, atau benda — dijadikan video vertikal yang <strong>geraknya masuk akal</strong>: cutaway, exploded view, dan komponen yang tetap konsisten dari shot pertama sampai terakhir.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <h2><span class="num">01</span> Mulai cepat di Muse</h2>
+    <ol class="steps">
+      <li>Buka <a href="muse/MUSE-PROMPT.txt">muse/MUSE-PROMPT.txt</a> dan salin seluruh isinya.</li>
+      <li>Tempel ke custom instruction, system prompt, atau skill di Muse.</li>
+      <li>Beri satu topik. Jangan sebut semua hal sekaligus.</li>
+    </ol>
+
+    <div class="code">
+      <button class="copy" type="button" aria-label="Salin contoh">Salin</button>
+      <pre>Buat video 30 detik tentang cara kerja ratchet wrench.
+Gunakan miniature studio, tanpa VO, subtitle bahasa Indonesia.</pre>
+    </div>
+
+    <p class="note">Hasil pertama hampir selalu perlu dikoreksi. Cara meminta koreksi yang spesifik ada di <a href="muse/MULAI-DI-SINI.md">muse/MULAI-DI-SINI.md</a>.</p>
+  </section>
+
+  <section>
+    <h2><span class="num">02</span> Isi repositori</h2>
+    <ul class="files">
+      <li>
+        <a href="SKILL.md">SKILL.md</a>
+        <p>Skill utama untuk agen yang membuat paket produksi mekanisme.</p>
+      </li>
+      <li>
+        <a href="muse/MUSE-PROMPT.txt">muse/MUSE-PROMPT.txt</a>
+        <p>Prompt ringkas siap tempel ke Muse.</p>
+      </li>
+      <li>
+        <a href="muse/MUSE-SKILL.md">muse/MUSE-SKILL.md</a>
+        <p>Versi skill Muse yang lebih lengkap.</p>
+      </li>
+      <li>
+        <a href="muse/MULAI-DI-SINI.md">muse/MULAI-DI-SINI.md</a>
+        <p>Alur uji dan cara mengoreksi hasil.</p>
+      </li>
+      <li>
+        <a href="references/KATALOG-REFERENSI.md">references/KATALOG-REFERENSI.md</a>
+        <p>100 ide video, bentuk visual, gaya, dan format.</p>
+      </li>
+      <li>
+        <a href="references/BEDAH-REFERENSI.md">references/BEDAH-REFERENSI.md</a>
+        <p>Bedah struktur Reels referensi dan batas pengamatan.</p>
+      </li>
+      <li>
+        <a href="design-only/blender/BLENDER-MCP-SETUP.md">design-only/blender/BLENDER-MCP-SETUP.md</a>
+        <p>Rancangan MCP Blender, setup, dan scene gear pump.</p>
+      </li>
+      <li>
+        <a href="archive/micro-build/SKILL.md">archive/micro-build/SKILL.md</a>
+        <p>Versi awal skill bergaya micro-build.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="num">03</span> Prinsip yang dipakai</h2>
+    <ul class="plain">
+      <li>Satu video, satu pertanyaan mekanis.</li>
+      <li>Input → proses → output yang jelas.</li>
+      <li>Maksimal 3–5 komponen utama.</li>
+      <li>Satu aksi utama per shot.</li>
+      <li>Kamera statis dan orientasi yang mudah diikuti.</li>
+      <li>Bentuk, jumlah bagian, dan arah gerak konsisten.</li>
+      <li>Teks dan subtitle ditambahkan di editor, bukan dibakar ke render.</li>
+      <li>Visual generatif tidak diklaim sebagai bukti pengujian fisik.</li>
+      <li>Merek dan aset referensi tidak disalin.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="num">04</span> Status</h2>
+    <div class="status">
+      <article>
+        <h3>Muse <span class="tag ok">Siap</span></h3>
+        <p>Prompt siap dipakai, tetapi belum diuji dengan akun Muse tertentu.</p>
+      </article>
+      <article>
+        <h3>Blender <span class="tag">Belum dijalankan</span></h3>
+        <p>Rancangan dan scene contoh tersedia; script belum dijalankan di Blender.</p>
+      </article>
+      <article>
+        <h3>Referensi <span class="tag">Terbatas</span></h3>
+        <p>Tujuh Reel publik diamati melalui transkrip, metadata, dan sampel frame; audio tidak didengar langsung.</p>
+      </article>
+    </div>
+  </section>
+
+  <footer>
+    <p style="margin:0">Tidak berafiliasi dengan akun Instagram yang dianalisis, Muse AI, Blender Foundation, atau proyek <span style="font-family:var(--mono);font-size:12px">mcp-for-blender</span>.</p>
+  </footer>
+
+</main>
+
+<script>
+  document.querySelectorAll('.code .copy').forEach(function (btn) {
+    btn.addEventListener('click', async function () {
+      var text = btn.parentElement.querySelector('pre').innerText;
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (err) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+      btn.textContent = 'Tersalin';
+      btn.dataset.done = '1';
+      setTimeout(function () {
+        btn.textContent = 'Salin';
+        delete btn.dataset.done;
+      }, 1800);
+    });
+  });
+</script>
+
+</body>
+</html>
