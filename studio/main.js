@@ -319,10 +319,198 @@ const STYLES = {
       progressTrack: 'rgba(201,154,46,0.18)', progressFill: '#c99a2e', dim: 'rgba(240,237,228,0.5)',
       rightInk: '#1a1206', fadeRgb: '10,11,12'
     }
+  },
+
+  pbr: {
+    name: 'Studio PBR',
+    kind: 'std', env: true, exposure: 1.05,
+    bg: 0xc9d0d5, fogNear: 22, fogFar: 44,
+    bench: true, boardTexture: true, boardColor: 0xffffff,
+    outline: false, line: 0x2a2f33, lineSoft: 0,
+    shadows: true, open: 0, pixel: 1, scanlines: false,
+    lights: { hemi: 0.16, key: 2.4, rim: 1.0, fill: 0.12 },
+    flow: { right: 0x1c8f9c, wrong: 0xd98324 },
+    roles: {
+      bench: 0xb07f52, benchLip: 0x86603d, matBorder: 0x146874, mat: 0x1f8e9c,
+      base: 0x6f787f, stand: 0x7c858c, back: 0x9aa4ac, front: 0xa8b2ba, screw: 0x5b636a,
+      gearABody: 0x2e8b97, gearATooth: 0x8d969d, gearBBody: 0x8a939a, gearBTooth: 0x778087,
+      hub: 0x656e75, shaft: 0x5a636a,
+      portIn: 0x2b818d, portInRim: 0x216a75, portOut: 0x8a939a, portOutRim: 0x6c757c
+    },
+    ui: {
+      panel: '#15191b', border: '#5f7c84', borderSoft: 'rgba(95,124,132,0.3)',
+      text: '#f4f6f6', accent: '#9dc6ce', sub: '#c3c9cb', warn: '#d98324',
+      dot: '#3f8f9b', leader: 'rgba(30,40,44,0.55)',
+      chipBg: 'rgba(21,25,27,0.86)', chipBorder: 'rgba(95,124,132,0.45)', chipText: 'rgba(240,244,244,0.74)',
+      subBg: 'rgba(14,18,20,0.86)', scrim: 'rgba(8,10,11,0.78)',
+      progressTrack: 'rgba(21,25,27,0.3)', progressFill: '#3f8f9b', dim: 'rgba(240,244,244,0.55)',
+      rightInk: '#0b1c20', fadeRgb: '8,10,11'
+    }
+  },
+
+  product: {
+    name: 'Product commercial',
+    kind: 'phys', env: true, exposure: 1.25,
+    bg: 0x0f1114, fogNear: 24, fogFar: 46,
+    bench: false, boardTexture: false, boardColor: 0x14171b,
+    outline: false, line: 0x0c0e10, lineSoft: 0,
+    shadows: true, open: 0, pixel: 1, scanlines: false,
+    lights: { hemi: 0.1, key: 3.0, rim: 1.5, fill: 0.08 },
+    flow: { right: 0x3fd3e2, wrong: 0xffb454 },
+    roles: {
+      base: 0x2a2e34, stand: 0x33383e, back: 0x3a4046, front: 0x4a5158, screw: 0x1f2327,
+      gearABody: 0xd8a63f, gearATooth: 0xe7c477, gearBBody: 0xd9dee2, gearBTooth: 0xc3c9ce,
+      hub: 0x8d949a, shaft: 0x767c82,
+      portIn: 0xd8a63f, portInRim: 0xb3862d, portOut: 0xc3c9ce, portOutRim: 0x8d949a
+    },
+    ui: {
+      panel: '#111316', border: '#d8a63f', borderSoft: 'rgba(216,166,63,0.28)',
+      text: '#f6f2ea', accent: '#e7c477', sub: '#b9b3a6', warn: '#ffb454',
+      dot: '#d8a63f', leader: 'rgba(216,166,63,0.6)',
+      chipBg: 'rgba(17,19,22,0.88)', chipBorder: 'rgba(216,166,63,0.45)', chipText: 'rgba(246,242,234,0.72)',
+      subBg: 'rgba(10,12,14,0.88)', scrim: 'rgba(6,7,9,0.82)',
+      progressTrack: 'rgba(216,166,63,0.18)', progressFill: '#d8a63f', dim: 'rgba(246,242,234,0.5)',
+      rightInk: '#1c1406', fadeRgb: '6,7,9'
+    }
+  },
+
+  clay: {
+    name: 'Soft clay 3D',
+    kind: 'std', env: true, exposure: 1.0, flat: true,
+    bg: 0xece5db, fogNear: 20, fogFar: 38,
+    bench: true, boardTexture: false, boardColor: 0xe0d8cc,
+    outline: false, line: 0x8a8078, lineSoft: 0,
+    shadows: true, open: 0, pixel: 1, scanlines: false,
+    lights: { hemi: 0.62, key: 1.15, rim: 0.35, fill: 0.28 },
+    flow: { right: 0x2f98ad, wrong: 0xd9973f },
+    roles: {
+      bench: 0xd9a877, benchLip: 0xbd8b5c, matBorder: 0x4f9aa6, mat: 0x74bcc6,
+      base: 0xa9a29a, stand: 0xb6afa6, back: 0xd3cbc0, front: 0xd9d2c7, screw: 0x86807a,
+      gearABody: 0x5fb6c0, gearATooth: 0x7fc7cf, gearBBody: 0xc9c0b4, gearBTooth: 0xafa699,
+      hub: 0x9a958d, shaft: 0x8a857d,
+      portIn: 0x5fb6c0, portInRim: 0x4f9aa6, portOut: 0xafa699, portOutRim: 0x8f887f
+    },
+    ui: {
+      panel: '#3a3631', border: '#74c3cd', borderSoft: 'rgba(116,195,205,0.3)',
+      text: '#fffaf2', accent: '#a8dde3', sub: '#d8cfc3', warn: '#e0a44a',
+      dot: '#3f8f9a', leader: 'rgba(58,54,49,0.5)',
+      chipBg: 'rgba(58,54,49,0.86)', chipBorder: 'rgba(116,195,205,0.45)', chipText: 'rgba(255,250,242,0.75)',
+      subBg: 'rgba(44,40,36,0.86)', scrim: 'rgba(30,27,24,0.72)',
+      progressTrack: 'rgba(58,54,49,0.25)', progressFill: '#74c3cd', dim: 'rgba(255,250,242,0.55)',
+      rightInk: '#2c2823', fadeRgb: '26,23,20'
+    }
   }
 };
 
-const STYLE_ORDER = ['cel', 'mini', 'xray', 'blueprint', 'retro', 'industrial'];
+/* ---------- jalur PBR: material standar/fisik + environment ---------- */
+
+const PBR_PROPS = {
+  bench: { metalness: 0, roughness: 0.55, envMapIntensity: 0.35 },
+  benchLip: { metalness: 0, roughness: 0.6, envMapIntensity: 0.35 },
+  mat: { metalness: 0, roughness: 0.7, envMapIntensity: 0.3 },
+  matBorder: { metalness: 0, roughness: 0.75, envMapIntensity: 0.3 },
+  base: { metalness: 0.95, roughness: 0.24, envMapIntensity: 2.1 },
+  stand: { metalness: 0.95, roughness: 0.22, envMapIntensity: 2.1 },
+  back: { metalness: 0.95, roughness: 0.2, envMapIntensity: 2.0 },
+  front: { metalness: 0, roughness: 0.03, transparent: true, opacity: 1, envMapIntensity: 0.7 },
+  screw: { metalness: 0.95, roughness: 0.2, envMapIntensity: 2.2 },
+  gearABody: { metalness: 0.45, roughness: 0.26, envMapIntensity: 1.6 },
+  gearATooth: { metalness: 0.95, roughness: 0.16, envMapIntensity: 2.3 },
+  gearBBody: { metalness: 0.95, roughness: 0.18, envMapIntensity: 2.2 },
+  gearBTooth: { metalness: 0.95, roughness: 0.15, envMapIntensity: 2.3 },
+  hub: { metalness: 0.9, roughness: 0.25, envMapIntensity: 2.0 },
+  shaft: { metalness: 0.95, roughness: 0.2, envMapIntensity: 2.2 },
+  portIn: { metalness: 0.5, roughness: 0.3, envMapIntensity: 1.6 },
+  portInRim: { metalness: 0.95, roughness: 0.18, envMapIntensity: 2.1 },
+  portOut: { metalness: 0.95, roughness: 0.2, envMapIntensity: 2.2 },
+  portOutRim: { metalness: 0.95, roughness: 0.18, envMapIntensity: 2.1 }
+};
+
+const PBR_CACHE = {};
+
+function pbrMat(role, color, kind, flat) {
+  const key = kind + ':' + role + ':' + color;
+  if (PBR_CACHE[key]) return PBR_CACHE[key];
+  const props = Object.assign({}, PBR_PROPS[role] || {});
+  if (flat) {
+    props.metalness = 0;
+    props.roughness = Math.max(0.82, props.roughness || 0);
+    props.envMapIntensity = 0.35;
+  }
+  const params = Object.assign({ color: color }, props);
+  if (kind === 'phys') {
+    params.clearcoat = 0.55;
+    params.clearcoatRoughness = 0.22;
+  }
+  const m = kind === 'phys'
+    ? new THREE.MeshPhysicalMaterial(params)
+    : new THREE.MeshStandardMaterial(params);
+  PBR_CACHE[key] = m;
+  return m;
+}
+
+let envMap = null;
+
+function ensureEnv() {
+  if (envMap) return envMap;
+  const c = document.createElement('canvas');
+  c.width = 1024;
+  c.height = 512;
+  const g = c.getContext('2d');
+
+  /* Langit studio berkontras tinggi: panel terang di atas, lantai gelap di bawah.
+     Tanpa bagian gelap, logam hanya memantulkan abu-abu rata dan terlihat matte. */
+  const sky = g.createLinearGradient(0, 0, 0, 512);
+  sky.addColorStop(0, '#ffffff');
+  sky.addColorStop(0.34, '#eef3f7');
+  sky.addColorStop(0.5, '#8f9aa2');
+  sky.addColorStop(0.62, '#3a4046');
+  sky.addColorStop(1, '#101215');
+  g.fillStyle = sky;
+  g.fillRect(0, 0, 1024, 512);
+
+  function softbox(x, y, w, h, alpha) {
+    const grad = g.createRadialGradient(x + w / 2, y + h / 2, 1, x + w / 2, y + h / 2, Math.max(w, h) / 1.4);
+    grad.addColorStop(0, 'rgba(255,255,255,' + alpha + ')');
+    grad.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = grad;
+    g.fillRect(x - w, y - h, w * 3, h * 3);
+  }
+
+  softbox(110, 40, 250, 120, 1);
+  softbox(700, 60, 200, 110, 0.85);
+  softbox(460, 10, 140, 70, 0.7);
+  softbox(880, 250, 120, 90, 0.35);
+
+  /* Panel keras bertepi tegas: ini yang memberi pantulan tajam pada logam.
+     Refleksi dari gradien lembut saja selalu berakhir terlihat seperti matte. */
+  g.fillStyle = '#ffffff';
+  g.fillRect(60, 96, 150, 34);
+  g.fillRect(320, 120, 90, 26);
+  g.fillRect(660, 100, 120, 30);
+  g.fillRect(840, 150, 70, 22);
+  g.fillStyle = 'rgba(255,255,255,0.85)';
+  g.fillRect(200, 190, 60, 16);
+  g.fillRect(520, 170, 80, 18);
+
+  g.fillStyle = 'rgba(255,214,160,0.35)';
+  g.fillRect(0, 290, 1024, 34);
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.mapping = THREE.EquirectangularReflectionMapping;
+  tex.colorSpace = THREE.SRGBColorSpace;
+
+  const pm = new THREE.PMREMGenerator(renderer);
+  envMap = pm.fromEquirectangular(tex).texture;
+  pm.dispose();
+  tex.dispose();
+  return envMap;
+}
+
+const ROLE_MESHES = {};
+let frontActive = null;
+
+const STYLE_ORDER = ['cel', 'mini', 'xray', 'blueprint', 'retro', 'industrial', 'pbr', 'product', 'clay'];
 
 let THEME = Object.assign({}, UI_DEFAULT);
 
@@ -492,6 +680,21 @@ scene.add(inletPipe);
 const outletPipe = port(2.52, mkMat('portOut', 0xb9c2cc), mkMat('portOutRim', 0x8a949a));
 scene.add(outletPipe);
 
+/* Peta peran → mesh, dipakai ketika jenis material diganti (toon ↔ PBR). */
+(function mapRoles() {
+  const byUuid = {};
+  Object.keys(MATS).forEach(function (role) {
+    byUuid[MATS[role].uuid] = role;
+  });
+  scene.traverse(function (o) {
+    if (!o.isMesh || !o.material || Array.isArray(o.material)) return;
+    const role = byUuid[o.material.uuid];
+    if (!role) return;
+    if (!ROLE_MESHES[role]) ROLE_MESHES[role] = [];
+    ROLE_MESHES[role].push(o);
+  });
+})();
+
 /* ---------- partikel aliran ---------- */
 
 function glowTexture() {
@@ -613,8 +816,9 @@ function updateGears() {
 
 function updateCasing(time) {
   const open = Math.max(clamp((time - REVEAL_T) / 0.9, 0, 1), state.minOpen);
-  frontMat.opacity = 1 - 0.84 * open;
-  frontMat.depthWrite = open < 0.5;
+  const m = frontActive || MATS.front;
+  m.opacity = 1 - 0.84 * open;
+  m.depthWrite = open < 0.5;
   frontPlate.castShadow = open < 0.5;
 }
 
@@ -1058,9 +1262,46 @@ function applyStyle(id) {
   fill.intensity = st.lights.fill;
 
   const palette = Object.assign({}, PALETTE_DEFAULT, st.roles);
+  const kind = st.kind || 'toon';
+
   Object.keys(MATS).forEach(function (role) {
     if (palette[role] !== undefined) MATS[role].color.setHex(palette[role]);
   });
+
+  if (kind === 'toon') {
+    Object.keys(ROLE_MESHES).forEach(function (role) {
+      const base = MATS[role];
+      if (!base) return;
+      ROLE_MESHES[role].forEach(function (m) {
+        if (m.material !== base) {
+          m.material = base;
+          m.material.needsUpdate = true;
+        }
+      });
+    });
+    frontActive = MATS.front;
+    scene.environment = null;
+  } else {
+    Object.keys(ROLE_MESHES).forEach(function (role) {
+      const color = palette[role];
+      if (color === undefined) return;
+      const m = pbrMat(role, color, kind, !!st.flat);
+      ROLE_MESHES[role].forEach(function (mesh2) {
+        if (mesh2.material !== m) mesh2.material = m;
+      });
+    });
+    frontActive = pbrMat('front', palette.front, kind, !!st.flat);
+    scene.environment = ensureEnv();
+  }
+
+  const wantTM = kind === 'toon' ? THREE.NoToneMapping : THREE.ACESFilmicToneMapping;
+  if (renderer.toneMapping !== wantTM) {
+    renderer.toneMapping = wantTM;
+    scene.traverse(function (o) {
+      if (o.material && o.material.needsUpdate !== undefined) o.material.needsUpdate = true;
+    });
+  }
+  renderer.toneMappingExposure = st.exposure || 1;
 
   LINE.color.setHex(st.line);
   LINE_SOFT.color.setHex(st.line);
@@ -1507,7 +1748,7 @@ window.__engine = function (time) {
     front: p(frontPlate),
     inlet: centerOf(inletPipe),
     outlet: centerOf(outletPipe),
-    frontOpacity: Math.round(frontMat.opacity * 100) / 100,
+    frontOpacity: Math.round((frontActive || MATS.front).opacity * 100) / 100,
     canvas: [CW, CH],
     scale: Math.round(SCALE * 100) / 100,
     flowMode: flowMode(state.t)

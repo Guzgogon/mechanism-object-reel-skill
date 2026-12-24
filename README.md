@@ -26,7 +26,7 @@ Panduan koreksi hasil ada di [`muse/MULAI-DI-SINI.md`](muse/MULAI-DI-SINI.md).
 |---|---|
 | [`index.html`](index.html) | Halaman ringkas paket skill (tanpa build) untuk dibuka di ponsel |
 | [`studio/`](studio/README.md) | Studio video: pompa gigi 48 detik, 1080×1920, pola lima babak, direkam di browser |
-| [`studio/GAYA.md`](studio/GAYA.md) | Enam gaya visual studio dan cara menambah gaya baru |
+| [`studio/GAYA.md`](studio/GAYA.md) | Sembilan gaya visual studio, jalur PBR, cara menambah gaya baru |
 | [`studio/AUDIO.md`](studio/AUDIO.md) | Jalur VO/musik, skrip VO 48 detik, subtitle SRT |
 | [`studio/vendor/`](studio/vendor/README.md) | Three.js 0.160.0 disimpan lokal, versi dipatok |
 | [`SKILL.md`](SKILL.md) | Skill utama untuk agen yang membuat paket produksi mekanisme |

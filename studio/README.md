@@ -9,7 +9,7 @@ Buka `studio/index.html` (atau tautan **Buka studio** di halaman depan), lalu te
 | Berkas | Isi |
 |---|---|
 | `index.html` | Kanvas, tombol Ulangi/Jeda/Rekam, pemilih ukuran dan gaya, baris audio, kartu hasil, import map Three.js, penangkap error |
-| `main.js` | Scene, material toon, enam gaya visual, geometri pompa, kinematika dua gigi, partikel aliran, overlay, audio, perekaman, hook `__engine` |
+| `main.js` | Scene, sembilan gaya visual (toon + PBR), geometri pompa, kinematika dua gigi, partikel aliran, overlay, audio, perekaman, hook `__engine` |
 | [`GAYA.md`](GAYA.md) | Enam gaya visual, cara satu gaya didefinisikan, dan empat gaya katalog yang belum ada |
 | [`AUDIO.md`](AUDIO.md) | Jalur VO/musik: cara memasang berkas, skrip VO 48 detik, SRT, dan batasnya |
 | [`vendor/`](vendor/README.md) | Three.js 0.160.0 disimpan lokal, versi dipatok |
@@ -30,9 +30,9 @@ Artinya batas 30 fps tidak berasal dari gambar, melainkan dari encoder saat mere
 
 ## Gaya visual
 
-Enam gaya bisa dipilih langsung di halaman, di baris pil di bawah tombol: **Cel-shaded, Miniatur halus, X-Ray neon, Blueprint, Retro pixel, Industrial**. Dari kode: `window.__style('xray')`.
+Sembilan gaya bisa dipilih langsung di halaman, di baris pil di bawah tombol: **Cel-shaded, Miniatur halus, X-Ray neon, Blueprint, Retro pixel, Industrial, Studio PBR, Product commercial, Soft clay 3D**. Dari kode: `window.__style('pbr')`.
 
-Semua gaya memakai geometri dan timeline yang sama; yang berubah hanya palet, cahaya, garis tepi, latar, keterbukaan casing, dan olahan gambar. Rincian tiap gaya ada di [`GAYA.md`](GAYA.md). Menambah gaya baru berarti menambah satu entri di objek `STYLES` dan satu id di `STYLE_ORDER` — tombolnya muncul sendiri.
+Enam gaya pertama memakai material toon; tiga terakhir adalah jalur PBR — material `MeshStandardMaterial`/`MeshPhysicalMaterial`, environment map yang dibuat sendiri, dan `ACESFilmicToneMapping`. Rincian dan batasnya ada di [`GAYA.md`](GAYA.md). Menambah gaya baru berarti menambah satu entri di objek `STYLES` dan satu id di `STYLE_ORDER` — tombolnya muncul sendiri.
 
 ## Timeline
 

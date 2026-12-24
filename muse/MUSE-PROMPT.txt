@@ -31,7 +31,8 @@ PILIHAN GAYA (pilih satu, jangan dicampur)
 - X-RAY NEON: latar gelap, casing selalu tembus, garis sian menyala, satu komponen aksen kedua.
 - BLUEPRINT: biru tua, garis putih, objek pucat, tanpa meja. Untuk prinsip yang lebih penting daripada bentuk.
 - RETRO PIXEL: resolusi kasar, palet terbatas, garis pindai. Untuk konten ringan.
-- Tanpa kode di studio: soft clay, product commercial, hybrid footage+CGI, macro laboratory. Jika diminta, sebutkan bahwa ini butuh mesin material lain, jangan diklaim sudah tersedia.
+- PBR: studio logam sungguhan — pantulan environment, garis tepi tidak ada, jelas dan padat. Gaya studio: Studio PBR, Product commercial (latar gelap, emas), Soft clay 3D.
+- Tanpa kode di studio: hybrid footage+CGI dan macro laboratory. Jika diminta, sebutkan bahwa ini di luar lingkup, jangan diklaim sudah tersedia.
 Aturan: satu video, satu gaya. Ganti gaya di tengah video hanya bila perubahannya menjelaskan sesuatu, dan sebutkan alasannya.
 
 KUNCI KONSISTENSI
