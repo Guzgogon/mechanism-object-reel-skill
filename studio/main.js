@@ -6,17 +6,21 @@ import * as THREE from 'three';
    dan GAYA.md untuk daftar gaya visualnya.
    ============================================================ */
 
+/* Ruang desain overlay tetap 720×1280; kanvas produksi 1080×1920. */
 const W = 720;
 const H = 1280;
+let CW = 1080;
+let CH = 1920;
+let SCALE = CW / W;
 
 const canvas = document.getElementById('view');
-canvas.width = W;
-canvas.height = H;
+canvas.width = CW;
+canvas.height = CH;
 const ctx = canvas.getContext('2d', { alpha: false });
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
 renderer.setPixelRatio(1);
-renderer.setSize(W, H, false);
+renderer.setSize(CW, CH, false);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.NoToneMapping;
@@ -25,7 +29,7 @@ const scene = new THREE.Scene();
 scene.background = new THREE.Color(0xe9e5dc);
 scene.fog = new THREE.Fog(0xe9e5dc, 18, 34);
 
-const camera = new THREE.PerspectiveCamera(30, W / H, 0.1, 90);
+const camera = new THREE.PerspectiveCamera(30, CW / CH, 0.1, 90);
 camera.position.set(6.2, 4.7, 10.0);
 camera.lookAt(0, 1.45, 0);
 
@@ -1001,16 +1005,18 @@ lowCanvas.height = H / 2;
 const lowCtx = lowCanvas.getContext('2d');
 
 function drawOverlay(time) {
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
   if (state.pixel > 1) {
     lowCtx.imageSmoothingEnabled = false;
     lowCtx.drawImage(renderer.domElement, 0, 0, lowCanvas.width, lowCanvas.height);
     ctx.imageSmoothingEnabled = false;
-    ctx.drawImage(lowCanvas, 0, 0, W, H);
+    ctx.drawImage(lowCanvas, 0, 0, CW, CH);
     ctx.imageSmoothingEnabled = true;
   } else {
-    ctx.drawImage(renderer.domElement, 0, 0, W, H);
+    ctx.drawImage(renderer.domElement, 0, 0, CW, CH);
   }
-  ctx.drawImage(vignette, 0, 0);
+  ctx.setTransform(SCALE, 0, 0, SCALE, 0, 0);
+  ctx.drawImage(vignette, 0, 0, W, H);
 
   drawTitle(time);
 
@@ -1113,6 +1119,26 @@ function buildStyleButtons() {
   });
 }
 
+function buildSizeButtons() {
+  const host = document.getElementById('sizes');
+  if (!host) return;
+  const options = [
+    { h: 1920, label: '1080×1920' },
+    { h: 1280, label: '720×1280' }
+  ];
+  options.forEach(function (o) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'pill';
+    b.setAttribute('data-size', String(o.h));
+    b.textContent = o.label;
+    b.addEventListener('click', function () {
+      setSize(o.h);
+    });
+    host.appendChild(b);
+  });
+}
+
 /* ---------- render ---------- */
 
 function renderOnce() {
@@ -1161,6 +1187,10 @@ function restart() {
   });
   flowPoints.visible = false;
   flowMat.opacity = 0;
+  if (voEl) {
+    voEl.pause();
+    voEl.currentTime = 0;
+  }
   document.getElementById('btnPause').textContent = 'Jeda';
   document.getElementById('clock').textContent = '0.0 s';
 }
@@ -1173,7 +1203,147 @@ document.getElementById('btnRestart').addEventListener('click', function () {
 document.getElementById('btnPause').addEventListener('click', function () {
   state.paused = !state.paused;
   this.textContent = state.paused ? 'Lanjut' : 'Jeda';
+  if (voEl && voEl.src) {
+    if (state.paused) {
+      voEl.pause();
+    } else if (state.recording) {
+      voEl.play().catch(function () {});
+    }
+  }
 });
+
+/* ---------- ukuran kanvas ---------- */
+
+function setSize(height) {
+  if (state.recording) {
+    document.getElementById('status').textContent = 'Ukuran tidak bisa diubah saat merekam.';
+    return [CW, CH];
+  }
+  CH = height === 1280 ? 1280 : 1920;
+  CW = Math.round((CH * 9) / 16);
+  canvas.width = CW;
+  canvas.height = CH;
+  renderer.setSize(CW, CH, false);
+  camera.aspect = CW / CH;
+  camera.updateProjectionMatrix();
+  SCALE = CW / W;
+
+  const label = document.getElementById('resLabel');
+  if (label) label.textContent = CW + '×' + CH;
+
+  const buttons = document.querySelectorAll('[data-size]');
+  for (let i = 0; i < buttons.length; i++) {
+    const on = Number(buttons[i].getAttribute('data-size')) === CH;
+    buttons[i].className = 'pill' + (on ? ' active' : '');
+    buttons[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+
+  renderOnce();
+  return [CW, CH];
+}
+
+window.__size = setSize;
+
+/* ---------- audio: VO atau musik ---------- */
+
+const voEl = document.getElementById('vo');
+const audioInput = document.getElementById('audioFile');
+const audioInfo = document.getElementById('audioInfo');
+let audioCtx = null;
+let audioDest = null;
+let audioNode = null;
+let audioName = '';
+
+function ensureAudioGraph() {
+  if (!voEl || !voEl.src) return false;
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return false;
+  if (!audioCtx) {
+    audioCtx = new AC();
+    audioNode = audioCtx.createMediaElementSource(voEl);
+    audioDest = audioCtx.createMediaStreamDestination();
+    audioNode.connect(audioDest);
+    audioNode.connect(audioCtx.destination);
+  }
+  if (audioCtx.state === 'suspended') {
+    audioCtx.resume().catch(function () {});
+  }
+  return true;
+}
+
+if (audioInput) {
+  audioInput.addEventListener('change', function () {
+    const file = audioInput.files && audioInput.files[0];
+    if (!file) return;
+    audioName = file.name;
+    if (voEl.src) URL.revokeObjectURL(voEl.src);
+    voEl.src = URL.createObjectURL(file);
+    voEl.load();
+    voEl.addEventListener('loadedmetadata', function () {
+      if (!audioInfo) return;
+      const d = voEl.duration;
+      const warn = d < END_T - 1 ? ' · lebih pendek dari ' + END_T + ' dtk' : '';
+      audioInfo.textContent = audioName + ' · ' + d.toFixed(1) + ' dtk' + warn;
+    }, { once: true });
+    if (audioInfo) audioInfo.textContent = audioName + ' · memuat…';
+  });
+}
+
+/* ---------- subtitle .srt ---------- */
+
+function srtTime(seconds) {
+  const ms = Math.max(0, Math.round(seconds * 1000));
+  const h = Math.floor(ms / 3600000);
+  const m = Math.floor((ms % 3600000) / 60000);
+  const s = Math.floor((ms % 60000) / 1000);
+  const r = ms % 1000;
+  const pad = function (n, n2) {
+    return String(n).padStart(n2, '0');
+  };
+  return pad(h, 2) + ':' + pad(m, 2) + ':' + pad(s, 2) + ',' + pad(r, 3);
+}
+
+function buildSrt() {
+  const cues = [];
+  STEPS.forEach(function (s, i) {
+    const end = i + 1 < STEPS.length ? STEPS[i + 1].t : REVEAL_T;
+    cues.push({ start: s.t, end: end, text: s.sub });
+  });
+  STAGES.forEach(function (s, i) {
+    const end = i + 1 < STAGES.length ? STAGES[i + 1].t : CATCH_T - 0.2;
+    cues.push({ start: s.t, end: end, text: s.sub });
+  });
+  cues.push({
+    start: CATCH_T,
+    end: END_T,
+    text: 'TAPI: cairan berserat atau berlumpur bisa membuat gigi macet. Episode berikutnya: pompa sentrifugal.'
+  });
+  cues.sort(function (a, b) {
+    return a.start - b.start;
+  });
+  return cues
+    .map(function (c, i) {
+      return (i + 1) + '\n' + srtTime(c.start) + ' --> ' + srtTime(c.end) + '\n' + c.text + '\n';
+    })
+    .join('\n');
+}
+
+const srtBtn = document.getElementById('srtBtn');
+if (srtBtn) {
+  srtBtn.addEventListener('click', function () {
+    const blob = new Blob([buildSrt()], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'pompa-gigi.srt';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () {
+      URL.revokeObjectURL(url);
+    }, 4000);
+  });
+}
 
 /* ---------- rekam ---------- */
 
@@ -1206,11 +1376,21 @@ function startRecording() {
     return;
   }
   const mime = pickMime();
-  const stream = canvas.captureStream(30);
+  const videoStream = canvas.captureStream(30);
+  const tracks = videoStream.getVideoTracks();
+
+  /* Audio ikut rekaman hanya bila ada berkas VO/musik yang dipilih. */
+  if (voEl && voEl.src && ensureAudioGraph()) {
+    const at = audioDest.stream.getAudioTracks();
+    for (let i = 0; i < at.length; i++) tracks.push(at[i]);
+  }
+  const stream = new MediaStream(tracks);
+
   try {
+    const bitrate = CH >= 1920 ? 12000000 : 6000000;
     mediaRecorder = mime
-      ? new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 6000000 })
-      : new MediaRecorder(stream, { videoBitsPerSecond: 6000000 });
+      ? new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: bitrate })
+      : new MediaRecorder(stream, { videoBitsPerSecond: bitrate });
   } catch (err) {
     document.getElementById('status').textContent = 'Gagal memulai perekaman: ' + err.message;
     return;
@@ -1240,10 +1420,15 @@ function startRecording() {
   };
 
   restart();
+  if (voEl && voEl.src) {
+    voEl.currentTime = 0;
+    voEl.play().catch(function () {});
+  }
   mediaRecorder.start();
 }
 
 function stopRecording() {
+  if (voEl && voEl.src) voEl.pause();
   if (mediaRecorder && mediaRecorder.state !== 'inactive') {
     try {
       mediaRecorder.stop();
@@ -1323,12 +1508,16 @@ window.__engine = function (time) {
     inlet: centerOf(inletPipe),
     outlet: centerOf(outletPipe),
     frontOpacity: Math.round(frontMat.opacity * 100) / 100,
+    canvas: [CW, CH],
+    scale: Math.round(SCALE * 100) / 100,
     flowMode: flowMode(state.t)
   };
 };
 
 /* ---------- mulai ---------- */
 
+buildSizeButtons();
+setSize(1920);
 buildStyleButtons();
 restart();
 applyStyle('cel');

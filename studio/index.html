@@ -99,6 +99,38 @@
     color: var(--teal);
   }
 
+  .audio {
+    width: min(100%, calc((100vh - 150px) * 0.5625 + 24px));
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--line);
+    background: #121a1c;
+    border-radius: 12px;
+    padding: 10px;
+  }
+
+  .audio .label {
+    font: 600 11px/1 ui-monospace, monospace;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .audio input[type="file"] {
+    flex: 1 1 160px;
+    min-width: 0;
+    font: 12px/1.2 inherit;
+    color: var(--muted);
+  }
+
+  .audio .info {
+    flex: 1 1 100%;
+    font: 12px/1.4 ui-monospace, monospace;
+    color: var(--muted);
+  }
+
   .bar {
     width: min(100%, calc((100vh - 150px) * 0.5625 + 24px));
     display: flex;
@@ -190,11 +222,20 @@
     <button id="btnRec" class="primary" type="button">Rekam</button>
   </div>
 
+  <div class="styles" id="sizes" role="group" aria-label="Ukuran kanvas"></div>
   <div class="styles" id="styles" role="group" aria-label="Gaya visual"></div>
+
+  <div class="audio">
+    <span class="label">VO / musik</span>
+    <input id="audioFile" type="file" accept="audio/*">
+    <button id="srtBtn" class="pill" type="button">Subtitle .srt</button>
+    <span class="info" id="audioInfo">Belum ada audio. Pilih berkas untuk ikut direkam.</span>
+    <audio id="vo" preload="auto" playsinline></audio>
+  </div>
 
   <div class="bar">
     <span id="clock">0.0 s</span>
-    <span>720×1280 · 30 fps</span>
+    <span><span id="resLabel">1080×1920</span> · 30 fps</span>
   </div>
 
   <p class="status" id="status"></p>
@@ -220,8 +261,7 @@
 <script type="importmap">
 {
   "imports": {
-    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
-    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    "three": "./vendor/three.module.min.js"
   }
 }
 </script>

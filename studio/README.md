@@ -1,6 +1,6 @@
 # Studio — video mekanisme dari kode
 
-Halaman ini membuat video 48 detik tentang cara kerja pompa gigi dengan pola lima babak (hook → build → masalah → bukti → catch): 720×1280, 30 fps, digambar ulang dari kode yang sama setiap kali, lalu direkam langsung di browser. Tanpa Blender, tanpa aset eksternal — hanya Three.js dari CDN.
+Halaman ini membuat video 48 detik tentang cara kerja pompa gigi dengan pola lima babak (hook → build → masalah → bukti → catch): **1080×1920** (bisa diturunkan ke 720×1280), 30 fps, digambar ulang dari kode yang sama setiap kali, lalu direkam langsung di browser. Tanpa Blender, tanpa aset eksternal — Three.js 0.160.0 disimpan lokal di `vendor/`.
 
 Buka `studio/index.html` (atau tautan **Buka studio** di halaman depan), lalu tekan **Rekam**. Rekaman berhenti sendiri di detik 48 dan muncul di kartu hasil.
 
@@ -8,10 +8,25 @@ Buka `studio/index.html` (atau tautan **Buka studio** di halaman depan), lalu te
 
 | Berkas | Isi |
 |---|---|
-| `index.html` | Kanvas, tombol Ulangi/Jeda/Rekam, pemilih gaya visual, kartu hasil, import map Three.js, penangkap error |
-| `main.js` | Scene, material toon, enam gaya visual, geometri pompa, kinematika dua gigi, partikel aliran, overlay, perekaman, hook `__engine` |
+| `index.html` | Kanvas, tombol Ulangi/Jeda/Rekam, pemilih ukuran dan gaya, baris audio, kartu hasil, import map Three.js, penangkap error |
+| `main.js` | Scene, material toon, enam gaya visual, geometri pompa, kinematika dua gigi, partikel aliran, overlay, audio, perekaman, hook `__engine` |
 | [`GAYA.md`](GAYA.md) | Enam gaya visual, cara satu gaya didefinisikan, dan empat gaya katalog yang belum ada |
+| [`AUDIO.md`](AUDIO.md) | Jalur VO/musik: cara memasang berkas, skrip VO 48 detik, SRT, dan batasnya |
+| [`vendor/`](vendor/README.md) | Three.js 0.160.0 disimpan lokal, versi dipatok |
 | [`../pola/pompa-gigi.md`](../pola/pompa-gigi.md) | Naskah episode lima babak untuk video ini, waktunya cocok dengan kode |
+
+## Ukuran kanvas dan performa
+
+Bawaan produksi **1080×1920**. Baris pil di halaman bisa menurunkannya ke 720×1280 tanpa mengubah apa pun selain resolusi; dari kode `window.__size(1280)`.
+
+Diukur di peramban (biaya satu frame `__engine`, termasuk render dan overlay):
+
+| Kanvas | ms per frame | Perkiraan batas |
+|---|---:|---:|
+| 1080×1920 | 5,5 ms | ~180 fps |
+| 720×1280 | 2,2 ms | ~450 fps |
+
+Artinya batas 30 fps tidak berasal dari gambar, melainkan dari encoder saat merekam. Uji rekam 3,5 detik pada 1080×1920 dengan `MediaRecorder` (`video/webm; codecs=vp09`) menghasilkan blob 217 KB tanpa error. Kecepatan encode di ponsel dan suhu perangkat belum diukur — kalau terasa panas, turunkan ke 720×1280.
 
 ## Gaya visual
 
