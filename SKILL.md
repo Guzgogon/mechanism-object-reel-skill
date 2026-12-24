@@ -13,6 +13,8 @@ Pusat video bukan tokoh, harga, atau daftar fitur. Pusat video adalah:
 
 > Bagian mana yang bergerak, mengapa bergerak, apa yang digerakkan, dan apa hasilnya.
 
+Tetapi penjelasan yang benar saja tidak cukup. Video yang hanya menjelaskan ditinggalkan di detik kedelapan. Karena itu setiap episode dibangun dengan **pola lima babak**: janji, masalah, kegagalan, bukti, dan satu keterbatasan jujur. Mekanisme tetap harus benar — pola ini hanya mengatur urutan ketegangannya.
+
 Skill ini menghasilkan naskah, storyboard, prompt, serta rencana produksi. Jangan mengaku telah merender video atau menguji mekanisme fisik jika hanya membuat dokumen.
 
 ## Ruang lingkup
@@ -35,39 +37,91 @@ Hanya satu input yang wajib: **nama mesin/benda atau mekanisme**.
 Jika pengguna tidak menentukan pilihan lain, gunakan:
 
 - Bahasa: mengikuti bahasa pengguna.
-- Durasi: 45–60 detik.
+- Durasi: 48–56 detik.
 - Format: 9:16, master 1080×1920, 30 fps.
 - Gaya: realistic technical CGI dengan material bersih dan pencahayaan studio.
-- Metode penjelasan: exterior → cutaway → urutan gerak → hasil.
+- Metode penjelasan: lima babak — hook → build → masalah → bukti → catch.
 - VO: penjelasan singkat tanpa karakter.
 - Musik: opsional.
-- Harga, merek, dan CTA: tidak wajib.
+- Harga, merek, dan CTA: tidak wajib, tetapi satu teaser episode berikutnya dianjurkan.
 
 Jika mekanisme tidak diketahui pasti, pilih penjelasan tingkat konsep dan tandai bagian yang perlu diverifikasi. Jangan mengarang susunan komponen atau prinsip kerja.
 
 ## Prinsip utama
 
 1. **Satu video, satu pertanyaan.** Contoh: “Bagaimana diferensial membuat dua roda berputar dengan kecepatan berbeda?”
-2. **Fungsi menentukan shot.** Setiap shot harus menjelaskan bentuk, hubungan, gerak, aliran, atau hasil.
-3. **Gerak harus punya sebab.** Jangan memutar semua komponen hanya agar terlihat menarik.
-4. **Orientasi harus konsisten.** Penonton harus tahu bagian yang sedang dilihat setelah cut, zoom, atau cutaway.
-5. **Satu aksi utama per shot.** Hindari beberapa gerakan penting yang berebut perhatian.
-6. **Simplifikasi boleh, distorsi tidak.** Komponen boleh disembunyikan untuk kejelasan, tetapi jangan mengubah prinsip kerja.
-7. **Visual konsep bukan bukti pengujian.** Bedakan model akurat, penyederhanaan, dan ilustrasi konsep.
+2. **Janji di awal, bayar di akhir.** Pernyataan detik pertama wajib dijawab visual di babak 4.
+3. **Fungsi menentukan shot.** Setiap shot harus menjelaskan bentuk, hubungan, gerak, aliran, atau hasil.
+4. **Gerak harus punya sebab.** Jangan memutar semua komponen hanya agar terlihat menarik.
+5. **Orientasi harus konsisten.** Penonton harus tahu bagian yang sedang dilihat setelah cut, zoom, atau cutaway.
+6. **Satu aksi utama per shot.** Hindari beberapa gerakan penting yang berebut perhatian.
+7. **Simplifikasi boleh, distorsi tidak.** Komponen boleh disembunyikan untuk kejelasan, tetapi jangan mengubah prinsip kerja.
+8. **Wajib ada kegagalan dan catch.** Satu versi salah yang akibatnya terlihat, dan satu keterbatasan nyata di penutup.
+9. **Visual konsep bukan bukti pengujian.** Bedakan model akurat, penyederhanaan, dan ilustrasi konsep.
+
+## Dua jalur produksi
+
+Skill ini bisa dipakai dengan dua cara, dan keduanya memakai angka yang sama.
+
+**Jalur A — prompt untuk Muse.** Hasilnya paket produksi: naskah, storyboard, prompt per-shot, daftar aset, rencana edit, QC. Cocok bila videonya akan dibuat model generatif. Mulai dari [`muse/MUSE-PROMPT.txt`](muse/MUSE-PROMPT.txt).
+
+**Jalur B — kode yang menggambar sendiri.** Hasilnya video yang benar-benar dirender: satu kanvas 720×1280, overlay ikut terekam, bisa direkam di browser. Kerangka yang sudah jadi ada di [`studio/`](studio/README.md) dengan satu episode utuh (pompa gigi, 48 detik, pola lima babak: hook → build → masalah → bukti → catch). Cocok bila butuh hasil yang bisa diulang persis.
+
+Aturan yang tidak berubah di kedua jalur: satu video satu pertanyaan mekanis, satu aksi per shot, jumlah komponen konsisten, teks dari editor bukan dari generator, dan visual generatif tidak diklaim sebagai bukti pengujian fisik.
+
+## Pola lima babak
+
+Ini bukan urutan shot, melainkan urutan **ketegangan**. Mekanisme yang benar saja tidak cukup: video yang hanya menjelaskan akan ditinggalkan di detik kedelapan. Yang menahan penonton adalah masalah yang diperlihatkan sebelum solusinya.
+
+| Babak | Waktu (48–56 dtk) | Fungsi | Isi wajib |
+|---|---|---|---|
+| 1. Hook | 0–4 dtk | Menanam janji | Objek terlihat + satu pernyataan yang mengejutkan: tanpa katup, muat di telapak, $45 bukan $319 |
+| 2. Build | 4–18 dtk | Memperkenalkan komponen lewat fungsi | Setiap komponen muncul **karena** masalah yang baru saja diperlihatkan, bukan sebagai daftar |
+| 3. Masalah | 18–30 dtk | Menciptakan ketegangan | Satu hal yang gagal, salah arah, atau berlawanan intuisi — dan akibatnya terlihat |
+| 4. Bukti | 30–40 dtk | Membayar janji hook | Perbaikan bekerja, sebelum-sesudah dari sudut yang sama |
+| 5. Catch | 40–48 dtk | Menutup dengan jujur | Satu keterbatasan nyata + payoff + benih episode berikutnya |
+
+Aturan pola:
+
+1. **Hook harus dibayar.** Pernyataan di detik pertama wajib dijawab di babak 4. Kalau tidak bisa dijawab, jangan dipakai.
+2. **Setiap komponen punya alasan.** Sebelum komponen ditampilkan, masalahnya sudah terlihat. Komponen yang tidak menyelesaikan masalah tidak masuk video.
+3. **Wajib ada satu kegagalan.** Babak 3 tidak boleh dilewati. Putaran yang searah, aliran yang putus, casing yang bocor — satu saja, dengan akibat yang terlihat, bukan sekadar diucapkan.
+4. **Wajib ada satu catch.** Tanpa keterbatasan, video terasa iklan. Sebut yang benar: cairan dengan partikel padat, baterai singkat, hasil lebih kasar dari alat komersial.
+5. **Episode, bukan video tunggal.** Penutup menyebut apa yang datang berikutnya. Penonton punya alasan kembali.
+
+### Rantai masalah, bukan rantai komponen
+
+Rantai sebab-akibat biasa menjelaskan benda. Rantai masalah menjelaskan **mengapa benda ini perlu**:
+
+```text
+[MASALAH 1] → [KOMPONEN X menyelesaikannya] → [MASALAH BARU 2] → [KOMPONEN Y] → [HASIL TERLIHAT] → [KETERBATASAN]
+```
+
+Contoh:
+
+```text
+Tanpa katup, cairan bisa berbalik → dua gigi yang mengunci di tengah jadi katupnya
+→ tapi gigi searah tidak memerangkap cairan → arah putaran harus berlawanan
+→ aliran keluar stabil → tapi cairan dengan partikel padat bisa membuat gigi macet
+```
+
+Bandingkan dengan versi yang hanya menjelaskan, dan terasa datar: `input → gigi A berputar → gigi B berputar → cairan keluar`.
 
 ## Alur kerja wajib
 
-### 1. Rumuskan pertanyaan dan payoff
+### 1. Rumuskan janji, masalah, dan payoff
 
-Tulis:
+Tulis enam baris sebelum apa pun:
 
-- **Pertanyaan:** apa yang ingin dipahami penonton?
+- **Janji (hook):** satu pernyataan yang membuat orang berhenti menggulir. Harus bisa dibayar di babak 4.
+- **Masalah:** apa yang gagal atau berlawanan intuisi tanpa solusi ini?
+- **Pertanyaan:** apa yang ingin dipahami penonton saat menonton?
 - **Input:** gerak, energi, atau tindakan yang memulai mekanisme.
 - **Proses:** 3–5 tahap perubahan di dalam objek.
 - **Output:** gerak/fungsi akhir yang terlihat.
-- **Detail kunci:** satu bagian yang paling menentukan.
+- **Catch:** satu keterbatasan nyata dari solusi ini.
 
-Jika input dan output tidak dapat dinyatakan dengan jelas, konsepnya masih terlalu luas.
+Jika janji tidak dapat dibayar, atau masalahnya tidak dapat diperlihatkan dalam satu shot, konsepnya masih terlalu luas.
 
 ### 2. Buat model mekanisme sebelum menulis naskah
 
@@ -77,15 +131,19 @@ Susun tabel:
 |---|---|---|---|---|
 | [Komponen] | [Fungsi] | Rotasi/translasi/statik/aliran | [Komponen lain] | Terverifikasi/disederhanakan/perlu cek |
 
-Kemudian tulis rantai sebab-akibat:
+Kemudian tulis dua rantai. Yang pertama menjelaskan benda; yang kedua menjelaskan mengapa benda itu perlu:
 
 ```text
-[INPUT] → [BAGIAN A BERGERAK] → [BAGIAN B MERESPONS] → [PROSES UTAMA] → [OUTPUT]
+RANTAI GERAK:     [INPUT] → [BAGIAN A BERGERAK] → [BAGIAN B MERESPONS] → [PROSES UTAMA] → [OUTPUT]
+RANTAI MASALAH:   [MASALAH] → [BAGIAN X] → [MASALAH BARU] → [BAGIAN Y] → [HASIL] → [KETERBATASAN]
 ```
+
+Urutan shot mengikuti rantai masalah. Rantai gerak dipakai untuk memastikan visualnya benar, bukan untuk menyusun cerita.
 
 Aturan:
 
-- Utamakan dokumentasi atau referensi teknis resmi bila tersedia.
+- Setiap komponen di rantai masalah harus menyelesaikan masalah yang sudah terlihat satu shot sebelumnya.
+- Kalau sebuah komponen tidak menyelesaikan masalah apa pun, keluarkan dari video — walau bentuknya menarik.
 - Tandai komponen yang disembunyikan, diperbesar, dibuat transparan, atau diperlambat.
 - Jangan memakai istilah teknis yang tidak dipahami hanya agar terdengar meyakinkan.
 - Untuk aliran, panas, gaya, dan listrik, jelaskan bahwa overlay adalah visualisasi, bukan selalu tampilan fisik yang terlihat mata.
@@ -147,62 +205,62 @@ Untuk benda yang tidak bergerak aktif.
 
 ### 4. Tulis naskah VO
 
-Struktur awal untuk video 45–60 detik:
+Ikuti lima babak dari bagian **Pola lima babak**. Tabel ini versi operasionalnya untuk 50 detik:
 
-| Waktu | Fungsi | Isi |
-|---|---|---|
-| 0–4 dtk | Hook visual | Hasil menarik, gerakan tak terduga, atau pertanyaan cara kerja |
-| 4–8 dtk | Orientasi | Nama objek dan bagian yang akan dibuka |
-| 8–15 dtk | Masuk ke dalam | Cutaway/exploded view dan komponen utama |
-| 15–35 dtk | Urutan mekanisme | 3–5 tahap sebab-akibat |
-| 35–45 dtk | Detail kunci | Komponen atau prinsip yang membuat sistem bekerja |
-| 45–53 dtk | Hasil/Perbandingan | Output terlihat atau before-after |
-| 53–58 dtk | Ringkasan/loop | Satu kalimat kesimpulan; CTA hanya jika diminta |
+| Waktu | Babak | Isi | Contoh pompa gigi |
+|---|---|---|---|
+| 0–4 dtk | Hook | Pernyataan mengejutkan + objek terlihat | “Pompa ini tidak punya katup. Hanya dua roda gigi.” |
+| 4–18 dtk | Build | Komponen muncul karena masalah | “Cairan harus masuk dan tidak bisa berbalik. Dua gigi yang mengunci di tengah jadi katupnya.” |
+| 18–30 dtk | Masalah | Kegagalan diperlihatkan, akibatnya terlihat | “Kalau kedua gigi berputar searah, cairan tidak terperangkap. Tidak ada yang keluar.” |
+| 30–40 dtk | Bukti | Perbaikan bekerja, before-after | “Berlawanan arah, cairan naik di dua sisi dan keluar.” |
+| 40–48 dtk | Catch | Keterbatasan + payoff + episode berikutnya | “Tapi cairan dengan partikel padat bisa membuat gigi macet.” |
 
 Pedoman:
 
-- Mulai sekitar 105–145 kata untuk 45–60 detik, lalu ukur dengan uji baca.
+- Mulai sekitar 120–150 kata untuk 48–56 detik, lalu ukur dengan uji baca.
+- Tulis VO lebih dulu, baru pecah menjadi shot. Jangan menyusun shot lalu menempelkan naskah.
 - Gunakan kalimat aktif dan satu gagasan per kalimat.
-- Gunakan pasangan istilah visual: “saat”, “kemudian”, “akibatnya”, “sebaliknya”.
-- Sebut komponen ketika komponen itu terlihat.
-- Hindari pengantar panjang tentang sejarah, kecuali itu topiknya.
+- Gunakan pasangan istilah visual: “saat”, “kemudian”, “akibatnya”, “sebaliknya”, “tapi”.
+- Sebut komponen ketika komponen itu terlihat, dan sebut fungsinya, bukan hanya namanya.
+- Setiap kalimat di babak 3 harus memperlihatkan akibat, bukan hanya menyebut kesalahan.
 - Harga, angka, dan statistik hanya digunakan bila relevan serta dapat dipertanggungjawabkan.
 - Jika visual sudah cukup jelas, kurangi VO dan beri ruang untuk gerak.
 
-Contoh pola kalimat:
+Contoh pola kalimat per babak:
 
 ```text
-Saat [INPUT], [BAGIAN A] bergerak [ARAH].
-Gerakan ini mendorong [BAGIAN B], sehingga [AKIBAT].
-Tanpa [BAGIAN C], [KEGAGALAN].
-Dengan [BAGIAN C], [HASIL].
+Hook:     Tanpa [BAGIAN PENTING], [OBJEK] tetap [HASIL MENGEJUTKAN].
+Build:    [MASALAH] muncul, jadi [BAGIAN A] [FUNGSI]. Tapi itu memunculkan [MASALAH BARU].
+Masalah:  Kalau [KESALAHAN], [AKIBAT YANG TERLIHAT]. Beginilah hasilnya.
+Bukti:    Dengan [PERBAIKAN], [AKIBAT BENAR] terlihat dari sudut yang sama.
+Catch:    Tapi [KETERBATASAN]. Episode berikutnya: [TOPIK].
 ```
 
 ### 5. Susun storyboard dan timing
 
-Buat 16–28 shot untuk 45–60 detik sebagai titik awal. Tambahkan shot hanya jika setiap shot punya fungsi.
+Buat 18–28 shot untuk 48–56 detik sebagai titik awal. Tambahkan shot hanya jika setiap shot punya fungsi.
 
 Tabel wajib:
 
-| ID | Waktu | VO | Tujuan penjelasan | Visual/aksi | Kamera/orientasi | Overlay | Prompt/aset | Transisi |
-|---|---|---|---|---|---|---|---|---|
+| ID | Babak | Waktu | VO | Tujuan penjelasan | Visual/aksi | Kamera/orientasi | Overlay | Prompt/aset | Transisi |
+|---|---|---|---|---|---|---|---|---|---|
 
-Urutan shot yang disarankan:
+Urutan shot mengikuti lima babak, bukan urutan bagian mesin:
 
-1. **Hero exterior:** objek utuh dan hasil kerjanya.
-2. **Orientation:** tampak sisi yang sama sebelum cutaway.
-3. **Reveal:** casing terbuka atau bagian dipisahkan.
-4. **Input:** sumber gerak/energi masuk.
-5. **Transfer:** komponen pertama menggerakkan komponen berikutnya.
-6. **Critical detail:** makro pada kontak, katup, gigi, seal, atau jalur aliran.
-7. **Output:** gerak/fungsi akhir.
-8. **Cycle/comparison:** pengulangan atau before-after.
-9. **Return to whole:** kembali ke objek utuh agar penjelasan terasa selesai.
+1. **Hook (babak 1):** objek yang sudah bekerja, atau bagian yang hilang. Satu pernyataan mengejutkan.
+2. **Komponen pertama (babak 2):** masalahnya terlihat, lalu komponen yang menyelesaikannya masuk.
+3. **Komponen berikutnya:** pola yang sama berulang — masalah baru, komponen baru.
+4. **Kegagalan (babak 3):** versi salah dijalankan. Akibatnya harus terlihat, bukan hanya disebut.
+5. **Perbaikan (babak 4):** versi benar dari sudut dan skala yang sama. Ini yang membayar hook.
+6. **Bukti:** hasil akhir bekerja penuh, aliran/gerak stabil.
+7. **Catch (babak 5):** satu keterbatasan nyata, lalu kembali ke objek utuh.
+8. **Teaser:** satu baris episode berikutnya.
 
 Aturan kontinuitas:
 
 - Gunakan satu warna untuk satu komponen penting sepanjang video.
 - Pertahankan arah sumbu dan orientasi objek kecuali perubahan kamera memang menjelaskan sesuatu.
+- Shot kegagalan dan shot perbaikan wajib memakai sudut, skala, dan pencahayaan yang sama; kalau tidak, perbandingannya tidak terbaca.
 - Gunakan match cut antara exterior dan cutaway dari posisi kamera yang sama.
 - Jangan berpindah dari tampak depan ke belakang tanpa orientasi ulang.
 - Gunakan ghost/transparan untuk konteks, tetapi pertahankan komponen aktif paling jelas.
@@ -342,19 +400,30 @@ Gunakan hanya larangan yang relevan dengan shot.
 
 Saat skill dipanggil untuk paket lengkap, hasilkan:
 
-1. **Konsep** — objek, satu pertanyaan, input-proses-output, durasi, gaya visual.
-2. **Model mekanisme** — tabel komponen, hubungan, arah gerak, dan status verifikasi.
-3. **Penyederhanaan** — bagian yang disembunyikan, diperbesar, dibuat transparan, atau diperlambat.
-4. **Naskah VO** — per blok waktu, jumlah kata, dan perkiraan durasi baca.
-5. **Storyboard** — shot list ber-timing dengan tujuan penjelasan setiap shot.
-6. **Prompt per-shot** — termasuk exterior, reveal/cutaway, gerak utama, detail, dan output.
-7. **Daftar aset** — model sheet, component map, motion map, keyframe, overlay, VO, dan SFX.
-8. **Rencana edit/audio** — urutan dari radio cut sampai ekspor.
-9. **QC** — tandai hasil yang belum diperiksa; jangan menganggap semua item lulus.
+1. **Janji, masalah, catch** — hook yang akan dibayar, satu kegagalan yang diperlihatkan, satu keterbatasan jujur.
+2. **Konsep** — objek, satu pertanyaan, input-proses-output, durasi, gaya visual.
+3. **Model mekanisme** — tabel komponen, hubungan, arah gerak, dan status verifikasi.
+4. **Rantai masalah** — `[MASALAH] → [KOMPONEN] → [MASALAH BARU] → [KOMPONEN] → [HASIL] → [KETERBATASAN]`.
+5. **Penyederhanaan** — bagian yang disembunyikan, diperbesar, dibuat transparan, atau diperlambat.
+6. **Naskah VO** — per babak, jumlah kata, dan perkiraan durasi baca.
+7. **Storyboard** — shot list ber-timing dengan babak dan tujuan penjelasan setiap shot.
+8. **Prompt per-shot** — termasuk hook, build, shot kegagalan, shot perbaikan, dan catch.
+9. **Daftar aset** — model sheet, component map, motion map, keyframe, overlay, VO, dan SFX.
+10. **Rencana edit/audio** — urutan dari radio cut sampai ekspor.
+11. **QC** — tandai hasil yang belum diperiksa; jangan menganggap semua item lulus.
 
 Jika pengguna hanya meminta prompt atau storyboard, berikan bagian itu saja.
 
 ## Checklist QC
+
+### Pola
+
+- [ ] Hook di detik pertama berupa pernyataan yang bisa dibayar di babak 4.
+- [ ] Setiap komponen menyelesaikan masalah yang sudah terlihat sebelumnya.
+- [ ] Ada satu shot kegagalan, dan akibatnya terlihat — bukan hanya diucapkan.
+- [ ] Shot kegagalan dan shot perbaikan memakai sudut, skala, dan cahaya yang sama.
+- [ ] Ada satu catch jujur di babak 5.
+- [ ] Penutup menyebut episode berikutnya.
 
 ### Mekanisme
 
@@ -390,10 +459,12 @@ Jika pengguna hanya meminta prompt atau storyboard, berikan bagian itu saja.
 Gunakan skill mechanism-object-reel.
 Topik: cara kerja diferensial mobil.
 Bahasa: Indonesia.
-Durasi: 55 detik.
+Durasi: 50 detik.
 Gaya: technical studio dengan cutaway.
-Fokus: bagaimana dua roda dapat berputar pada kecepatan berbeda saat menikung.
-Buat model mekanisme, naskah VO, storyboard, prompt per-shot, overlay, dan QC.
+Hook: apa yang terjadi kalau roda kiri dan kanan dipaksa berputar sama cepat saat menikung.
+Masalah: satu poros kaku membuat salah satu roda terseret.
+Catch: diferensial terbuka membagi torsi ke roda yang paling mudah berputar.
+Buat rantai masalah, naskah VO, storyboard lima babak, prompt per-shot, overlay, dan QC.
 Sederhanakan komponen pendukung, tetapi jangan mengubah prinsip kerja.
 ```
 

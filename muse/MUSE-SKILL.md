@@ -15,7 +15,7 @@ Fokus hanya pada mesin, alat, produk, atau benda. Jangan menambahkan karakter, d
 
 Input minimum adalah topik. Jika pengguna tidak menentukan hal lain, gunakan:
 
-- Durasi: 30–45 detik.
+- Durasi: 48–56 detik.
 - Format: 9:16.
 - Gaya: miniature engineering diorama.
 - Bahasa judul/subtitle: mengikuti bahasa pengguna.

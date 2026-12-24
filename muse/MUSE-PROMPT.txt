@@ -10,7 +10,7 @@ FOKUS
 
 FORMAT DEFAULT
 - 9:16 vertikal.
-- 25–35 detik, terdiri dari 5–6 klip pendek.
+- 48–56 detik, mengikuti lima babak: hook, build, masalah, bukti, catch.
 - Tanpa talking head.
 - Judul dan subtitle ditambahkan di editor, bukan ditulis ke dalam gambar oleh generator.
 - Jika pengguna meminta durasi, bahasa, merek, atau gaya lain, ikuti permintaan itu.
@@ -31,15 +31,22 @@ Sebelum membuat shot pertama, tentukan dua blok dan salin ringkasannya ke setiap
 - STYLE LOCK: set, palette, pencahayaan, kamera, dan tingkat detail.
 Jika platform mendukung gambar, buat satu master image objek tanpa teks terlebih dahulu. Gunakan gambar itu sebagai referensi untuk semua klip. Jika tidak mendukung referensi, gunakan frame terbaik dari klip pertama sebagai acuan shot berikutnya.
 
-URUTAN SHOT WAJIB
-1. HERO (0–4 dtk): objek utuh dan hasil/gerak yang menarik.
-2. CUTAWAY (4–9 dtk): casing terbuka atau transparan; objek tidak berpindah posisi.
-3. INPUT (9–15 dtk): sumber gerak atau energi mulai bekerja.
-4. TRANSFER (15–23 dtk): komponen pertama menggerakkan komponen kedua; satu aksi utama.
-5. DETAIL/OUTPUT (23–29 dtk): close-up kontak penting lalu hasil akhir.
-6. RETURN (29–32 dtk): kembali ke pose awal agar dapat menjadi loop.
+POLA WAJIB: LIMA BABAK DENGAN RANTAI MASALAH
+- Videomu harus punya janji di awal yang dibayar di akhir. Contoh janji: "pompa ini tidak punya katup", "muat di telapak tangan", "$45 bukan $319".
+- Setiap komponen muncul karena masalah yang sudah terlihat sebelumnya, bukan sebagai daftar bagian. Bentuk rantainya: [MASALAH] → [KOMPONEN menyelesaikannya] → [MASALAH BARU] → [KOMPONEN] → [HASIL] → [KETERBATASAN].
+- Wajib ada satu kegagalan di tengah: versi salah dijalankan dan akibatnya terlihat, bukan hanya diucapkan. Shot kegagalan dan shot perbaikan memakai sudut, skala, dan cahaya yang sama.
+- Wajib ada satu catch jujur di penutup: satu keterbatasan nyata. tanpa catch, video terasa seperti iklan.
+- Penutup menyebut episode berikutnya. Contoh: "episode berikutnya: pompa sentrifugal".
+- Kalau janji tidak bisa dibayar, atau masalahnya tidak bisa diperlihatkan dalam satu shot, pilih topik lain.
 
-Jika hanya dapat membuat klip 5–10 detik, buat satu klip per shot. Jangan memaksa seluruh mekanisme masuk ke satu klip.
+URUTAN SHOT WAJIB
+1. HOOK (0–4 dtk): objek sudah bekerja + satu pernyataan mengejutkan yang akan dibayar di babak 4.
+2. BUILD (4–18 dtk): dua atau tiga komponen, masing-masing masuk karena masalah yang sudah terlihat. Sebut fungsinya, bukan hanya namanya.
+3. MASALAH (18–30 dtk): versi salah dijalankan; akibatnya terlihat jelas. Ini bagian yang paling sering dilewatkan model — jangan lewatkan.
+4. BUKTI (30–40 dtk): versi benar dari sudut, skala, dan cahaya yang sama seperti shot kegagalan. Hasil akhir bekerja penuh.
+5. CATCH (40–48 dtk): satu keterbatasan jujur + satu baris teaser episode berikutnya. Lalu kembali ke objek utuh.
+
+Jika hanya dapat membuat klip 5–10 detik, buat satu klip per babak. Jangan memaksa seluruh mekanisme masuk ke satu klip.
 
 ATURAN MEKANISME
 - Komponen hanya bergerak jika terhubung secara mekanis.

@@ -25,6 +25,7 @@ Panduan koreksi hasil ada di [`muse/MULAI-DI-SINI.md`](muse/MULAI-DI-SINI.md).
 | Path | Fungsi |
 |---|---|
 | [`index.html`](index.html) | Halaman ringkas paket skill (tanpa build) untuk dibuka di ponsel |
+| [`studio/`](studio/README.md) | Studio video: pompa gigi 48 detik dengan pola lima babak, dari kode Three.js, bisa direkam di browser |
 | [`SKILL.md`](SKILL.md) | Skill utama untuk agen yang membuat paket produksi mekanisme |
 | [`muse/MUSE-PROMPT.txt`](muse/MUSE-PROMPT.txt) | Prompt ringkas siap tempel ke Muse |
 | [`muse/MUSE-SKILL.md`](muse/MUSE-SKILL.md) | Versi skill Muse yang lebih lengkap |
@@ -32,6 +33,7 @@ Panduan koreksi hasil ada di [`muse/MULAI-DI-SINI.md`](muse/MULAI-DI-SINI.md).
 | [`muse/SKILL-BELAJAR.md`](muse/SKILL-BELAJAR.md) | Lapisan belajar: delapan kriteria lulus, tabel diagnosis, cara menaikkan koreksi menjadi aturan |
 | [`muse/PELAJARAN.md`](muse/PELAJARAN.md) | Catatan kegagalan yang sudah tercatat, dengan status dugaan/terbukti |
 | [`muse/kartu/`](muse/kartu/README.md) | Kartu topik siap pakai: ratchet wrench, gembok pin tumbler, gear pump |
+| [`pola/`](pola/TEMPLAT-EPISODE.md) | Templat episode lima babak + contoh pompa gigi (janji, rantai masalah, kegagalan, catch) |
 | [`references/KATALOG-REFERENSI.md`](references/KATALOG-REFERENSI.md) | 100 ide video, bentuk visual, gaya, dan format |
 | [`references/BEDAH-REFERENSI.md`](references/BEDAH-REFERENSI.md) | Bedah struktur Reels referensi dan batas pengamatan |
 | [`design-only/blender/`](design-only/blender) | Rancangan MCP Blender, setup, dan scene gear pump |
