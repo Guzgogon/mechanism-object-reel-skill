@@ -74,6 +74,31 @@
   button.primary { border-color: rgba(43,184,200,.45); color: var(--teal); }
   button[disabled] { opacity: .45; cursor: default; }
 
+  .styles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    width: min(100%, calc((100vh - 150px) * 0.5625 + 24px));
+  }
+
+  .pill {
+    flex: 0 0 auto;
+    appearance: none;
+    border: 1px solid var(--line);
+    background: #131a1c;
+    color: var(--muted);
+    font: 600 12px/1 inherit;
+    padding: 9px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  .pill.active {
+    border-color: rgba(43,184,200,.6);
+    background: rgba(43,184,200,.14);
+    color: var(--teal);
+  }
+
   .bar {
     width: min(100%, calc((100vh - 150px) * 0.5625 + 24px));
     display: flex;
@@ -164,6 +189,8 @@
     <button id="btnPause" type="button">Jeda</button>
     <button id="btnRec" class="primary" type="button">Rekam</button>
   </div>
+
+  <div class="styles" id="styles" role="group" aria-label="Gaya visual"></div>
 
   <div class="bar">
     <span id="clock">0.0 s</span>

@@ -25,6 +25,15 @@ GAYA VISUAL DEFAULT: MINIATURE STUDIO
 - Satu set, satu palette, dan satu karakter material untuk seluruh video.
 - Sediakan ruang kosong di atas dan bawah untuk judul/subtitle.
 
+PILIHAN GAYA (pilih satu, jangan dicampur)
+- MINIATURE / CEL: diorama miniatur, meja kayu, mat teal, warna rata dan garis tepi. Paling terbaca di ponsel.
+- TECHNICAL / INDUSTRIAL: studio netral, logam presisi, kontras tinggi, aksen teal atau kuningan.
+- X-RAY NEON: latar gelap, casing selalu tembus, garis sian menyala, satu komponen aksen kedua.
+- BLUEPRINT: biru tua, garis putih, objek pucat, tanpa meja. Untuk prinsip yang lebih penting daripada bentuk.
+- RETRO PIXEL: resolusi kasar, palet terbatas, garis pindai. Untuk konten ringan.
+- Tanpa kode di studio: soft clay, product commercial, hybrid footage+CGI, macro laboratory. Jika diminta, sebutkan bahwa ini butuh mesin material lain, jangan diklaim sudah tersedia.
+Aturan: satu video, satu gaya. Ganti gaya di tengah video hanya bila perubahannya menjelaskan sesuatu, dan sebutkan alasannya.
+
 KUNCI KONSISTENSI
 Sebelum membuat shot pertama, tentukan dua blok dan salin ringkasannya ke setiap prompt:
 - OBJECT LOCK: bentuk, warna, material, jumlah bagian penting, proporsi, dan sumbu gerak.

@@ -2,7 +2,8 @@ import * as THREE from 'three';
 
 /* ============================================================
    Studio Pompa Gigi — satu kanvas, overlay ikut terekam.
-   Angka semua di sini; lihat README.md untuk arti tiap konstanta.
+   Angka semua di sini; lihat README.md untuk arti tiap konstanta
+   dan GAYA.md untuk daftar gaya visualnya.
    ============================================================ */
 
 const W = 720;
@@ -55,7 +56,7 @@ const fill = new THREE.DirectionalLight(0xffe3c4, 0.35);
 fill.position.set(2, 3, 9);
 scene.add(fill);
 
-/* ---------- material toon ---------- */
+/* ---------- material toon + daftar material bernama ---------- */
 
 function gradientMap(steps) {
   const data = new Uint8Array(steps);
@@ -76,6 +77,15 @@ function toon(color, opts) {
   return new THREE.MeshToonMaterial(params);
 }
 
+const MATS = {};
+const OUTLINES = [];
+
+function mkMat(role, color, opts) {
+  const m = toon(color, opts);
+  MATS[role] = m;
+  return m;
+}
+
 function mesh(geo, mat, cast, receive) {
   const m = new THREE.Mesh(geo, mat);
   m.castShadow = cast !== false;
@@ -83,12 +93,13 @@ function mesh(geo, mat, cast, receive) {
   return m;
 }
 
-function outline(obj, mat, thresh) {
+function outline(obj, lineMat, thresh) {
   const lines = new THREE.LineSegments(
     new THREE.EdgesGeometry(obj.geometry, thresh === undefined ? 32 : thresh),
-    mat || LINE
+    lineMat || LINE
   );
   obj.add(lines);
+  OUTLINES.push(lines);
   return obj;
 }
 
@@ -149,6 +160,168 @@ function speedB(time) {
   return lerp(-1.6, -3.6, clamp((time - FAST_T) / 4, 0, 1));
 }
 
+/* ---------- palet dan gaya visual ---------- */
+
+const PALETTE_DEFAULT = {
+  bench: 0xc98b52, benchLip: 0xa86f3f, matBorder: 0x1e8794, mat: 0x2bb8c8,
+  base: 0x8a949a, stand: 0x9aa4aa, back: 0xc4ccd2, front: 0xc4ccd2, screw: 0x6f7982,
+  gearABody: 0x4fb3c0, gearATooth: 0x3f9aa6, gearBBody: 0xc9d2db, gearBTooth: 0xaeb9c3,
+  hub: 0x7c8791, shaft: 0x5c666e,
+  portIn: 0x3f9aa6, portInRim: 0x2f7c86, portOut: 0xb9c2cc, portOutRim: 0x8a949a
+};
+
+const UI_DEFAULT = {
+  panel: '#101a1b', border: '#2bb8c8', borderSoft: 'rgba(43,184,200,0.28)',
+  text: '#f5f2ea', accent: '#8fd6de', sub: '#c9c6bd', warn: '#d98324',
+  dot: '#1f8f9d', leader: 'rgba(20,60,66,0.75)',
+  chipBg: 'rgba(16,26,27,0.82)', chipBorder: 'rgba(43,184,200,0.4)', chipText: 'rgba(240,244,242,0.72)',
+  subBg: 'rgba(12,18,19,0.82)', scrim: 'rgba(9,13,14,0.78)',
+  progressTrack: 'rgba(12,18,19,0.25)', progressFill: '#2bb8c8', dim: 'rgba(240,244,242,0.55)',
+  rightInk: '#06232a', wrongInk: '#2a1602', fadeRgb: '6,9,10'
+};
+
+const STYLES = {
+  cel: {
+    name: 'Cel-shaded',
+    bg: 0xe9e5dc, fogNear: 18, fogFar: 34,
+    bench: true, boardTexture: true, boardColor: 0xffffff,
+    outline: true, line: 0x1c2326, lineSoft: 0.45,
+    shadows: true, open: 0, pixel: 1, scanlines: false,
+    lights: { hemi: 1.0, key: 1.45, rim: 0.55, fill: 0.35 },
+    flow: { right: 0x1f8f9d, wrong: 0xd98324 },
+    roles: {},
+    ui: {}
+  },
+
+  mini: {
+    name: 'Miniatur halus',
+    bg: 0xf1ede3, fogNear: 20, fogFar: 36,
+    bench: true, boardTexture: true, boardColor: 0xffffff,
+    outline: false, line: 0x6b7478, lineSoft: 0,
+    shadows: true, open: 0, pixel: 1, scanlines: false,
+    lights: { hemi: 1.25, key: 1.15, rim: 0.5, fill: 0.5 },
+    flow: { right: 0x2aa7b8, wrong: 0xe0912f },
+    roles: {
+      bench: 0xd39a63, benchLip: 0xb38651, matBorder: 0x2f9aa8, mat: 0x58c4d0,
+      base: 0x9aa3a9, stand: 0xa7b0b6, back: 0xd2d8dc, front: 0xd2d8dc, screw: 0x8a9298,
+      gearABody: 0x63bcc7, gearATooth: 0x55a9b4, gearBBody: 0xdde3e8, gearBTooth: 0xc5ced6,
+      hub: 0x8f98a1, shaft: 0x6d7780,
+      portIn: 0x55a9b4, portInRim: 0x3f8f99, portOut: 0xc5ced6, portOutRim: 0x9aa3a9
+    },
+    ui: {
+      panel: '#20272a', border: '#2f9aa8', borderSoft: 'rgba(47,154,168,0.3)',
+      leader: 'rgba(32,39,42,0.55)', dot: '#2f9aa8',
+      chipBorder: 'rgba(47,154,168,0.4)', progressFill: '#2f9aa8', fadeRgb: '18,20,20'
+    }
+  },
+
+  xray: {
+    name: 'X-Ray neon',
+    bg: 0x060a14, fogNear: 16, fogFar: 30,
+    bench: false, boardTexture: false, boardColor: 0x0a1322,
+    outline: true, line: 0x35e0ff, lineSoft: 0.55,
+    shadows: false, open: 0.62, pixel: 1, scanlines: false,
+    lights: { hemi: 0.3, key: 0.35, rim: 1.1, fill: 0.15 },
+    flow: { right: 0x39f0ff, wrong: 0xffb454 },
+    roles: {
+      base: 0x101f31, stand: 0x13263a, back: 0x152a40, front: 0x152a40, screw: 0x0e1c2c,
+      gearABody: 0x1e88a8, gearATooth: 0x39d6ff, gearBBody: 0x4a2f6b, gearBTooth: 0xff6ad5,
+      hub: 0x223a55, shaft: 0x1b3048,
+      portIn: 0x1a6f8a, portInRim: 0x2bd7f0, portOut: 0x2a3b55, portOutRim: 0x7f9bd0
+    },
+    ui: {
+      panel: '#061019', border: '#35e0ff', borderSoft: 'rgba(53,224,255,0.3)',
+      text: '#e8fbff', accent: '#7ef1ff', sub: '#9bc3d6', warn: '#ffb454',
+      dot: '#35e0ff', leader: 'rgba(53,224,255,0.6)',
+      chipBg: 'rgba(6,16,25,0.85)', chipBorder: 'rgba(53,224,255,0.45)', chipText: 'rgba(200,240,255,0.7)',
+      subBg: 'rgba(4,12,20,0.86)', scrim: 'rgba(2,6,12,0.82)',
+      progressTrack: 'rgba(53,224,255,0.15)', progressFill: '#35e0ff', dim: 'rgba(200,240,255,0.5)',
+      rightInk: '#031c24', fadeRgb: '1,4,8'
+    }
+  },
+
+  blueprint: {
+    name: 'Blueprint',
+    bg: 0x123a6c, fogNear: 22, fogFar: 40,
+    bench: false, boardTexture: false, boardColor: 0x0f2f5a,
+    outline: true, line: 0xf2f7ff, lineSoft: 0.7,
+    shadows: false, open: 0, pixel: 1, scanlines: false,
+    lights: { hemi: 1.3, key: 0.5, rim: 0.25, fill: 0.2 },
+    flow: { right: 0xeaf4ff, wrong: 0xffc36b },
+    roles: {
+      base: 0x8fb0dc, stand: 0x9dbbe2, back: 0xbcd2f0, front: 0xbcd2f0, screw: 0x6f97cc,
+      gearABody: 0xd6e6ff, gearATooth: 0x9cc2f2, gearBBody: 0x9ab8e0, gearBTooth: 0x7ba3d6,
+      hub: 0x86a9d6, shaft: 0x5d84b8,
+      portIn: 0x8fc0ee, portInRim: 0xbcd8fa, portOut: 0x9ab8e0, portOutRim: 0x7fa6d8
+    },
+    ui: {
+      panel: '#0b2549', border: '#dce9ff', borderSoft: 'rgba(220,233,255,0.25)',
+      text: '#f2f7ff', accent: '#bcd8ff', sub: '#9dbbe2', warn: '#ffc36b',
+      dot: '#dce9ff', leader: 'rgba(220,233,255,0.65)',
+      chipBg: 'rgba(11,37,73,0.85)', chipBorder: 'rgba(220,233,255,0.45)', chipText: 'rgba(230,240,255,0.75)',
+      subBg: 'rgba(9,30,60,0.88)', scrim: 'rgba(5,20,42,0.82)',
+      progressTrack: 'rgba(220,233,255,0.15)', progressFill: '#dce9ff', dim: 'rgba(230,240,255,0.55)',
+      rightInk: '#0b2549', fadeRgb: '4,14,30'
+    }
+  },
+
+  retro: {
+    name: 'Retro pixel',
+    bg: 0x14121f, fogNear: 18, fogFar: 34,
+    bench: true, boardTexture: false, boardColor: 0x232043,
+    outline: true, line: 0x0b0a14, lineSoft: 0.6,
+    shadows: true, open: 0, pixel: 2, scanlines: true,
+    lights: { hemi: 0.9, key: 1.2, rim: 0.6, fill: 0.4 },
+    flow: { right: 0x67e06f, wrong: 0xffb84d },
+    roles: {
+      bench: 0x8a5a3c, benchLip: 0x6f462c, matBorder: 0x1d5c55, mat: 0x2a7a6a,
+      base: 0x6f7688, stand: 0x7d8698, back: 0x8d94a8, front: 0x8d94a8, screw: 0x4a5060,
+      gearABody: 0x4fbf6a, gearATooth: 0x2f9a4a, gearBBody: 0xb9c0d6, gearBTooth: 0x8f97b0,
+      hub: 0x59607a, shaft: 0x3f4660,
+      portIn: 0x2f9a6a, portInRim: 0x1f6a4a, portOut: 0x8f97b0, portOutRim: 0x6a7290
+    },
+    ui: {
+      panel: '#1b1730', border: '#67e06f', borderSoft: 'rgba(103,224,111,0.3)',
+      text: '#e9ffe9', accent: '#9dff8f', sub: '#a9b9a9', warn: '#ffb84d',
+      dot: '#67e06f', leader: 'rgba(103,224,111,0.6)',
+      chipBg: 'rgba(27,23,48,0.88)', chipBorder: 'rgba(103,224,111,0.45)', chipText: 'rgba(220,255,220,0.7)',
+      subBg: 'rgba(16,14,30,0.9)', scrim: 'rgba(8,7,16,0.84)',
+      progressTrack: 'rgba(103,224,111,0.18)', progressFill: '#67e06f', dim: 'rgba(220,255,220,0.5)',
+      rightInk: '#052c12', wrongInk: '#2a1602', fadeRgb: '5,4,10'
+    }
+  },
+
+  industrial: {
+    name: 'Industrial',
+    bg: 0xd6d4ce, fogNear: 18, fogFar: 34,
+    bench: true, boardTexture: false, boardColor: 0xb7bcc0,
+    outline: true, line: 0x2a2f33, lineSoft: 0.4,
+    shadows: true, open: 0, pixel: 1, scanlines: false,
+    lights: { hemi: 0.65, key: 1.85, rim: 0.5, fill: 0.25 },
+    flow: { right: 0x2f9bb0, wrong: 0xd98324 },
+    roles: {
+      bench: 0x9d7a57, benchLip: 0x7d5f42, matBorder: 0x39434a, mat: 0x4a555e,
+      base: 0x7d858c, stand: 0x8a9299, back: 0xa8b0b6, front: 0xa8b0b6, screw: 0x5a6268,
+      gearABody: 0xd9a441, gearATooth: 0xb8862d, gearBBody: 0xc2c8ce, gearBTooth: 0x9aa1a8,
+      hub: 0x6f7880, shaft: 0x4f5860,
+      portIn: 0xb8862d, portInRim: 0x8f6a22, portOut: 0x9aa1a8, portOutRim: 0x6f777e
+    },
+    ui: {
+      panel: '#1a1d1f', border: '#c99a2e', borderSoft: 'rgba(201,154,46,0.28)',
+      text: '#f2f0e8', accent: '#e7c477', sub: '#b7b3a6', warn: '#e08a2a',
+      dot: '#c99a2e', leader: 'rgba(201,154,46,0.6)',
+      chipBg: 'rgba(26,29,31,0.85)', chipBorder: 'rgba(201,154,46,0.45)', chipText: 'rgba(240,237,228,0.72)',
+      subBg: 'rgba(20,22,24,0.85)', scrim: 'rgba(12,13,14,0.8)',
+      progressTrack: 'rgba(201,154,46,0.18)', progressFill: '#c99a2e', dim: 'rgba(240,237,228,0.5)',
+      rightInk: '#1a1206', fadeRgb: '10,11,12'
+    }
+  }
+};
+
+const STYLE_ORDER = ['cel', 'mini', 'xray', 'blueprint', 'retro', 'industrial'];
+
+let THEME = Object.assign({}, UI_DEFAULT);
+
 /* ---------- set: meja, mat, pegboard ---------- */
 
 function pegboardTexture() {
@@ -174,21 +347,23 @@ function pegboardTexture() {
   return tex;
 }
 
-const bench = mesh(new THREE.BoxGeometry(7.2, 0.36, 4.8), toon(0xc98b52), false, true);
+const pegTex = pegboardTexture();
+
+const bench = mesh(new THREE.BoxGeometry(7.2, 0.36, 4.8), mkMat('bench', 0xc98b52), false, true);
 bench.position.y = -0.18;
 scene.add(bench);
 
-const benchLip = mesh(new THREE.BoxGeometry(7.34, 0.08, 4.94), toon(0xa86f3f), false, true);
+const benchLip = mesh(new THREE.BoxGeometry(7.34, 0.08, 4.94), mkMat('benchLip', 0xa86f3f), false, true);
 benchLip.position.y = -0.34;
 scene.add(benchLip);
 
-const matBorder = mesh(new THREE.BoxGeometry(4.1, 0.02, 2.98), toon(0x1e8794), false, true);
+const matBorder = mesh(new THREE.BoxGeometry(4.1, 0.02, 2.98), mkMat('matBorder', 0x1e8794), false, true);
 matBorder.position.set(0, 0.008, 0);
 scene.add(matBorder);
 
 const matSurface = new THREE.Mesh(
   new THREE.BoxGeometry(3.9, 0.03, 2.8),
-  toon(0x2bb8c8)
+  mkMat('mat', 0x2bb8c8)
 );
 matSurface.position.set(0, 0.018, 0);
 matSurface.receiveShadow = true;
@@ -196,38 +371,39 @@ scene.add(matSurface);
 
 const board = new THREE.Mesh(
   new THREE.BoxGeometry(7.2, 4.8, 0.14),
-  new THREE.MeshBasicMaterial({ map: pegboardTexture() })
+  new THREE.MeshBasicMaterial({ map: pegTex })
 );
 board.position.set(0, 2.4, -2.4);
 scene.add(board);
 
 /* ---------- bagian pompa ---------- */
 
-const basePlate = mesh(new THREE.BoxGeometry(2.5, 0.14, 1.5), toon(0x8a949a));
+const basePlate = mesh(new THREE.BoxGeometry(2.5, 0.14, 1.5), mkMat('base', 0x8a949a));
 basePlate.position.set(0, 0.07, 0);
 outline(basePlate);
 scene.add(basePlate);
 
 const stand = new THREE.Group();
+const standMat = mkMat('stand', 0x9aa4aa);
 [-1.05, 1.05].forEach(function (x) {
-  const post = mesh(new THREE.BoxGeometry(0.3, 0.41, 0.56), toon(0x9aa4aa));
+  const post = mesh(new THREE.BoxGeometry(0.3, 0.41, 0.56), standMat);
   post.position.set(x, 0.345, 0);
   stand.add(outline(post));
 });
 scene.add(stand);
 
-const backPlate = mesh(new THREE.BoxGeometry(CASING_W, CASING_H, 0.16), toon(0xc4ccd2));
+const backPlate = mesh(new THREE.BoxGeometry(CASING_W, CASING_H, 0.16), mkMat('back', 0xc4ccd2));
 backPlate.position.set(0, GEAR_Y, -PLATE_Z);
 outline(backPlate, LINE, 25);
 scene.add(backPlate);
 
-const frontMat = toon(0xc4ccd2, { transparent: true, opacity: 1 });
+const frontMat = mkMat('front', 0xc4ccd2, { transparent: true, opacity: 1 });
 const frontPlate = mesh(new THREE.BoxGeometry(CASING_W, CASING_H, 0.16), frontMat);
 frontPlate.position.set(0, GEAR_Y, PLATE_Z);
 outline(frontPlate, LINE, 25);
 scene.add(frontPlate);
 
-const screwMat = toon(0x6f7982);
+const screwMat = mkMat('screw', 0x6f7982);
 const screwGeo = new THREE.CylinderGeometry(0.07, 0.07, 0.1, 10);
 const screwPositions = [
   [-1.2, GEAR_Y - 0.9],
@@ -244,20 +420,19 @@ screwPositions.forEach(function (p) {
 });
 scene.add(screws);
 
-function makeGear(radius, teeth, bodyColor, toothColor) {
+const hubMat = mkMat('hub', 0x7c8791);
+
+function makeGear(radius, teeth, bodyMat, toothMat) {
   const g = new THREE.Group();
   const rootRadius = radius * 0.82;
-  const bodyMat = toon(bodyColor);
   const body = mesh(new THREE.CylinderGeometry(rootRadius, rootRadius, GEAR_H, 28), bodyMat);
   body.rotation.x = Math.PI / 2;
   g.add(outline(body, LINE, 28));
 
-  const hubMat = toon(0x7c8791);
   const hub = mesh(new THREE.CylinderGeometry(radius * 0.3, radius * 0.3, GEAR_H + 0.05, 20), hubMat);
   hub.rotation.x = Math.PI / 2;
   g.add(hub);
 
-  const toothMat = toon(toothColor);
   const toothGeo = new THREE.BoxGeometry(0.29, 0.1, GEAR_H);
   for (let i = 0; i < teeth; i++) {
     const a = (i / teeth) * Math.PI * 2;
@@ -273,15 +448,15 @@ function makeGear(radius, teeth, bodyColor, toothColor) {
   return g;
 }
 
-const gearA = makeGear(R_GEAR, TEETH, 0x4fb3c0, 0x3f9aa6);
+const gearA = makeGear(R_GEAR, TEETH, mkMat('gearABody', 0x4fb3c0), mkMat('gearATooth', 0x3f9aa6));
 gearA.position.set(GEAR_X, GEAR_Y, 0);
 scene.add(gearA);
 
-const gearB = makeGear(R_GEAR, TEETH, 0xc9d2db, 0xaeb9c3);
+const gearB = makeGear(R_GEAR, TEETH, mkMat('gearBBody', 0xc9d2db), mkMat('gearBTooth', 0xaeb9c3));
 gearB.position.set(-GEAR_X, GEAR_Y, 0);
 scene.add(gearB);
 
-const shaftMat = toon(0x5c666e);
+const shaftMat = mkMat('shaft', 0x5c666e);
 const shaftGeo = new THREE.CylinderGeometry(0.1, 0.1, 0.92, 14);
 const shaftA = mesh(shaftGeo, shaftMat);
 shaftA.rotation.x = Math.PI / 2;
@@ -295,22 +470,22 @@ shaftB.position.set(-GEAR_X, GEAR_Y, 0);
 outline(shaftB, LINE, 40);
 scene.add(shaftB);
 
-function port(y, color, rimColor) {
+function port(y, tubeMat, rimMat) {
   const g = new THREE.Group();
-  const tube = mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.5, 20), toon(color), false, true);
+  const tube = mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.5, 20), tubeMat, false, true);
   tube.rotation.x = Math.PI / 2;
   tube.position.set(0, y, 0.62);
   g.add(outline(tube, LINE_SOFT, 46));
-  const rim = mesh(new THREE.TorusGeometry(0.17, 0.045, 10, 26), toon(rimColor), false, true);
+  const rim = mesh(new THREE.TorusGeometry(0.17, 0.045, 10, 26), rimMat, false, true);
   rim.position.set(0, y, 0.87);
   g.add(rim);
   return g;
 }
 
-const inletPipe = port(0.78, 0x3f9aa6, 0x2f7c86);
+const inletPipe = port(0.78, mkMat('portIn', 0x3f9aa6), mkMat('portInRim', 0x2f7c86));
 scene.add(inletPipe);
 
-const outletPipe = port(2.52, 0xb9c2cc, 0x8a949a);
+const outletPipe = port(2.52, mkMat('portOut', 0xb9c2cc), mkMat('portOutRim', 0x8a949a));
 scene.add(outletPipe);
 
 /* ---------- partikel aliran ---------- */
@@ -322,8 +497,8 @@ function glowTexture() {
   const g = c.getContext('2d');
   const grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
   grad.addColorStop(0, 'rgba(255,255,255,1)');
-  grad.addColorStop(0.45, 'rgba(122,226,240,0.85)');
-  grad.addColorStop(1, 'rgba(43,184,200,0)');
+  grad.addColorStop(0.45, 'rgba(255,255,255,0.85)');
+  grad.addColorStop(1, 'rgba(255,255,255,0)');
   g.fillStyle = grad;
   g.fillRect(0, 0, 64, 64);
   return new THREE.CanvasTexture(c);
@@ -407,7 +582,11 @@ const state = {
   thetaA: 0,
   thetaB: 0,
   paused: false,
-  recording: false
+  recording: false,
+  style: 'cel',
+  pixel: 1,
+  scanlines: false,
+  minOpen: 0
 };
 
 function advance(dt) {
@@ -429,7 +608,7 @@ function updateGears() {
 }
 
 function updateCasing(time) {
-  const open = clamp((time - REVEAL_T) / 0.9, 0, 1);
+  const open = Math.max(clamp((time - REVEAL_T) / 0.9, 0, 1), state.minOpen);
   frontMat.opacity = 1 - 0.84 * open;
   frontMat.depthWrite = open < 0.5;
   frontPlate.castShadow = open < 0.5;
@@ -447,27 +626,40 @@ function updateFlow(time) {
   flowPoints.visible = mode !== 'off';
   if (mode === 'off') return;
 
+  const style = STYLES[state.style];
   if (mode === 'wrong') {
-    flowMat.color.setHex(0xd98324);
+    flowMat.color.setHex(style.flow.wrong);
     flowMat.opacity = 0.85 * clamp((time - WRONG_T - 0.6) / 0.6, 0, 1);
   } else {
-    flowMat.color.setHex(0x1f8f9d);
+    flowMat.color.setHex(style.flow.right);
     flowMat.opacity = clamp((time - FLOW_T) / 0.9, 0, 1);
   }
 
   const rGap = R_GEAR + 0.2;
   const arr = flowGeo.attributes.position.array;
-  const drift = mode === 'wrong' ? -(time - WRONG_T) * 0.32 : state.thetaA * 0.14;
+  const drift = state.thetaA * 0.14;
 
   for (let i = 0; i < FLOW_N; i++) {
     const right = i % 2 === 0;
     const k = Math.floor(i / 2) / (FLOW_N / 2);
-    let u = (k + drift) % 1;
-    if (u < 0) u += 1;
+
+    /* Saat salah, partikel bergetar di tempat: tidak ada aliran bersih. */
+    let u = mode === 'wrong' ? k + 0.05 * Math.sin(time * 4 + i * 0.7) : k + drift;
+    u = ((u % 1) + 1) % 1;
+
     const a = right ? -Math.PI / 2 + u * Math.PI : -Math.PI / 2 - u * Math.PI;
     const cx = right ? GEAR_X : -GEAR_X;
-    arr[i * 3] = cx + Math.cos(a) * rGap;
-    arr[i * 3 + 1] = GEAR_Y + Math.sin(a) * rGap;
+    let px = cx + Math.cos(a) * rGap;
+    let py = GEAR_Y + Math.sin(a) * rGap;
+
+    /* Ujung busur ditarik ke mulut port: masuk di bawah, keluar di atas. */
+    const pinch = Math.pow(1 - Math.sin(Math.PI * u), 4);
+    const mouthY = u < 0.5 ? 0.78 : 2.52;
+    px = lerp(px, 0, pinch);
+    py = lerp(py, mouthY, pinch);
+
+    arr[i * 3] = px;
+    arr[i * 3 + 1] = py;
     arr[i * 3 + 2] = i % 4 < 2 ? 0.21 : -0.21;
   }
   flowGeo.attributes.position.needsUpdate = true;
@@ -550,20 +742,20 @@ function drawTitle(time) {
   ctx.globalAlpha = alpha;
 
   roundRect(0, 0, w, h, 14);
-  ctx.fillStyle = '#101a1b';
+  ctx.fillStyle = THEME.panel;
   ctx.fill();
-  ctx.strokeStyle = '#2bb8c8';
+  ctx.strokeStyle = THEME.border;
   ctx.lineWidth = 4;
   ctx.stroke();
 
-  ctx.strokeStyle = 'rgba(43,184,200,0.28)';
+  ctx.strokeStyle = THEME.borderSoft;
   ctx.lineWidth = 1.5;
   roundRect(12, 12, w - 24, h - 24, 9);
   ctx.stroke();
 
   const title = 'TANPA KATUP';
   const shown = Math.max(0, Math.min(title.length, Math.floor((time - 0.1) * 11)));
-  ctx.fillStyle = '#f5f2ea';
+  ctx.fillStyle = THEME.text;
   ctx.font = '800 50px ' + SANS;
   ctx.textBaseline = 'alphabetic';
   const ty = 92;
@@ -573,10 +765,10 @@ function drawTitle(time) {
     ctx.fillRect(37 + tw, ty - 38, 22, 44);
   }
 
-  ctx.fillStyle = '#8fd6de';
+  ctx.fillStyle = THEME.accent;
   ctx.font = '600 25px ' + SANS;
   ctx.fillText('pompa ini hanya punya', 34, 148);
-  ctx.fillStyle = '#c9c6bd';
+  ctx.fillStyle = THEME.sub;
   ctx.font = '500 24px ' + SANS;
   ctx.fillText('dua roda gigi', 34, 184);
 
@@ -596,7 +788,7 @@ function drawLabel(text, ax, ay) {
   bx = clamp(bx, 20, W - 20 - w);
   by = clamp(by, 118, H - 400);
 
-  ctx.strokeStyle = 'rgba(20,60,66,0.75)';
+  ctx.strokeStyle = THEME.leader;
   ctx.lineWidth = 2.5;
   ctx.beginPath();
   ctx.moveTo(ax, ay);
@@ -605,20 +797,20 @@ function drawLabel(text, ax, ay) {
 
   ctx.beginPath();
   ctx.arc(ax, ay, 5.5, 0, Math.PI * 2);
-  ctx.fillStyle = '#1f8f9d';
+  ctx.fillStyle = THEME.dot;
   ctx.fill();
-  ctx.strokeStyle = '#f5f2ea';
+  ctx.strokeStyle = THEME.text;
   ctx.lineWidth = 2;
   ctx.stroke();
 
   roundRect(bx, by, w, h, 10);
-  ctx.fillStyle = '#101a1b';
+  ctx.fillStyle = THEME.panel;
   ctx.fill();
-  ctx.strokeStyle = '#2bb8c8';
+  ctx.strokeStyle = THEME.border;
   ctx.lineWidth = 2;
   ctx.stroke();
 
-  ctx.fillStyle = '#f5f2ea';
+  ctx.fillStyle = THEME.text;
   ctx.textBaseline = 'middle';
   ctx.fillText(text, bx + padX, by + h / 2 + 1);
 }
@@ -649,10 +841,10 @@ function drawSubtitle(text, alpha) {
 
   ctx.globalAlpha = alpha;
   roundRect(bx, by, boxW, boxH, 12);
-  ctx.fillStyle = 'rgba(12,18,19,0.82)';
+  ctx.fillStyle = THEME.subBg;
   ctx.fill();
 
-  ctx.fillStyle = '#f5f2ea';
+  ctx.fillStyle = THEME.text;
   ctx.textBaseline = 'middle';
   lines.forEach(function (l, i) {
     ctx.fillText(l, bx + 22, by + 27 + i * lineH);
@@ -688,16 +880,16 @@ function drawChips(time) {
     const isWrong = s.label === 'SALAH';
     roundRect(x, y, w, h, 9);
     if (i === active) {
-      ctx.fillStyle = isWrong ? '#d98324' : '#2bb8c8';
+      ctx.fillStyle = isWrong ? THEME.warn : THEME.border;
       ctx.fill();
-      ctx.fillStyle = isWrong ? '#2a1602' : '#06232a';
+      ctx.fillStyle = isWrong ? THEME.wrongInk : THEME.rightInk;
     } else {
-      ctx.fillStyle = 'rgba(16,26,27,0.82)';
+      ctx.fillStyle = THEME.chipBg;
       ctx.fill();
-      ctx.strokeStyle = 'rgba(43,184,200,0.4)';
+      ctx.strokeStyle = THEME.chipBorder;
       ctx.lineWidth = 1.5;
       ctx.stroke();
-      ctx.fillStyle = 'rgba(240,244,242,0.72)';
+      ctx.fillStyle = THEME.chipText;
     }
     ctx.textBaseline = 'middle';
     ctx.fillText(s.label, x + pad, y + h / 2 + 1);
@@ -708,9 +900,9 @@ function drawChips(time) {
 
 function drawProgress(time) {
   const y = H - 6;
-  ctx.fillStyle = 'rgba(12,18,19,0.25)';
+  ctx.fillStyle = THEME.progressTrack;
   ctx.fillRect(0, y, W, 6);
-  ctx.fillStyle = '#2bb8c8';
+  ctx.fillStyle = THEME.progressFill;
   ctx.fillRect(0, y, W * clamp(time / END_T, 0, 1), 6);
 }
 
@@ -719,7 +911,7 @@ function drawEndCard(time) {
   if (a <= 0.01) return;
 
   ctx.globalAlpha = a;
-  ctx.fillStyle = 'rgba(9,13,14,0.78)';
+  ctx.fillStyle = THEME.scrim;
   ctx.fillRect(0, 0, W, H);
 
   const w = 596;
@@ -728,36 +920,36 @@ function drawEndCard(time) {
   const y = H * 0.38;
 
   roundRect(x, y, w, h, 16);
-  ctx.fillStyle = '#101a1b';
+  ctx.fillStyle = THEME.panel;
   ctx.fill();
-  ctx.strokeStyle = '#2bb8c8';
+  ctx.strokeStyle = THEME.border;
   ctx.lineWidth = 3;
   ctx.stroke();
 
   ctx.textBaseline = 'middle';
   ctx.textAlign = 'left';
 
-  ctx.fillStyle = '#d98324';
+  ctx.fillStyle = THEME.warn;
   ctx.font = '700 15px ' + MONO;
   ctx.fillText('TAPI', x + 32, y + 44);
 
-  ctx.fillStyle = '#f5f2ea';
+  ctx.fillStyle = THEME.text;
   ctx.font = '600 25px ' + SANS;
   ctx.fillText('cairan berserat atau berlumpur', x + 32, y + 88);
   ctx.fillText('bisa membuat gigi macet', x + 32, y + 126);
 
-  ctx.strokeStyle = 'rgba(43,184,200,0.35)';
+  ctx.strokeStyle = THEME.borderSoft;
   ctx.lineWidth = 1.5;
   ctx.beginPath();
   ctx.moveTo(x + 32, y + 158);
   ctx.lineTo(x + w - 32, y + 158);
   ctx.stroke();
 
-  ctx.fillStyle = '#8fd6de';
+  ctx.fillStyle = THEME.accent;
   ctx.font = '500 21px ' + SANS;
   ctx.fillText('episode berikutnya: pompa sentrifugal', x + 32, y + 194);
 
-  ctx.fillStyle = 'rgba(240,244,242,0.55)';
+  ctx.fillStyle = THEME.dim;
   ctx.font = '700 11px ' + MONO;
   ctx.fillText('DUA RODA GIGI · SATU ALIRAN', x + 32, y + 232);
 
@@ -768,8 +960,15 @@ function drawEndCard(time) {
 function drawFade(time) {
   const a = clamp((time - (END_T - 1.8)) / 1.6, 0, 1);
   if (a <= 0) return;
-  ctx.fillStyle = 'rgba(6,9,10,' + a.toFixed(3) + ')';
+  ctx.fillStyle = 'rgba(' + THEME.fadeRgb + ',' + a.toFixed(3) + ')';
   ctx.fillRect(0, 0, W, H);
+}
+
+function drawScanlines() {
+  ctx.fillStyle = 'rgba(0,0,0,0.16)';
+  for (let y = 0; y < H; y += 4) {
+    ctx.fillRect(0, y, W, 1);
+  }
 }
 
 function activeStep(time) {
@@ -796,8 +995,21 @@ function activeStage(time) {
   return { stage: stage, alpha: alpha };
 }
 
+const lowCanvas = document.createElement('canvas');
+lowCanvas.width = W / 2;
+lowCanvas.height = H / 2;
+const lowCtx = lowCanvas.getContext('2d');
+
 function drawOverlay(time) {
-  ctx.drawImage(renderer.domElement, 0, 0, W, H);
+  if (state.pixel > 1) {
+    lowCtx.imageSmoothingEnabled = false;
+    lowCtx.drawImage(renderer.domElement, 0, 0, lowCanvas.width, lowCanvas.height);
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(lowCanvas, 0, 0, W, H);
+    ctx.imageSmoothingEnabled = true;
+  } else {
+    ctx.drawImage(renderer.domElement, 0, 0, W, H);
+  }
   ctx.drawImage(vignette, 0, 0);
 
   drawTitle(time);
@@ -819,7 +1031,86 @@ function drawOverlay(time) {
   drawChips(time);
   drawEndCard(time);
   drawProgress(time);
+  if (state.scanlines) drawScanlines();
   drawFade(time);
+}
+
+/* ---------- gaya visual ---------- */
+
+function applyStyle(id) {
+  const st = STYLES[id] ? STYLES[id] : STYLES.cel;
+  state.style = id in STYLES ? id : 'cel';
+
+  scene.background.setHex(st.bg);
+  scene.fog.color.setHex(st.bg);
+  scene.fog.near = st.fogNear;
+  scene.fog.far = st.fogFar;
+
+  hemi.intensity = st.lights.hemi;
+  key.intensity = st.lights.key;
+  rim.intensity = st.lights.rim;
+  fill.intensity = st.lights.fill;
+
+  const palette = Object.assign({}, PALETTE_DEFAULT, st.roles);
+  Object.keys(MATS).forEach(function (role) {
+    if (palette[role] !== undefined) MATS[role].color.setHex(palette[role]);
+  });
+
+  LINE.color.setHex(st.line);
+  LINE_SOFT.color.setHex(st.line);
+  LINE_SOFT.opacity = st.lineSoft;
+  OUTLINES.forEach(function (l) {
+    l.visible = !!st.outline;
+  });
+
+  bench.visible = !!st.bench;
+  benchLip.visible = !!st.bench;
+  matBorder.visible = !!st.bench;
+  matSurface.visible = !!st.bench;
+
+  board.material.map = st.boardTexture ? pegTex : null;
+  board.material.color.setHex(st.boardTexture ? 0xffffff : st.boardColor);
+  board.material.needsUpdate = true;
+
+  if (renderer.shadowMap.enabled !== !!st.shadows) {
+    renderer.shadowMap.enabled = !!st.shadows;
+    scene.traverse(function (o) {
+      if (o.material && o.material.needsUpdate !== undefined) o.material.needsUpdate = true;
+    });
+  }
+
+  THEME = Object.assign({}, UI_DEFAULT, st.ui);
+  state.pixel = st.pixel || 1;
+  state.scanlines = !!st.scanlines;
+  state.minOpen = st.open || 0;
+
+  const buttons = document.querySelectorAll('[data-style]');
+  for (let i = 0; i < buttons.length; i++) {
+    const on = buttons[i].getAttribute('data-style') === state.style;
+    buttons[i].className = 'pill' + (on ? ' active' : '');
+    buttons[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+
+  renderOnce();
+  return state.style;
+}
+
+window.__style = applyStyle;
+
+function buildStyleButtons() {
+  const host = document.getElementById('styles');
+  if (!host) return;
+  STYLE_ORDER.forEach(function (id) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'pill';
+    b.setAttribute('data-style', id);
+    b.textContent = STYLES[id].name;
+    b.addEventListener('click', function () {
+      applyStyle(id);
+    });
+    host.appendChild(b);
+  });
 }
 
 /* ---------- render ---------- */
@@ -1020,6 +1311,7 @@ window.__engine = function (time) {
   };
   return {
     t: Math.round(state.t * 100) / 100,
+    style: state.style,
     thetaA: Math.round(state.thetaA * 100) / 100,
     thetaB: Math.round(state.thetaB * 100) / 100,
     base: p(basePlate),
@@ -1037,5 +1329,7 @@ window.__engine = function (time) {
 
 /* ---------- mulai ---------- */
 
+buildStyleButtons();
 restart();
+applyStyle('cel');
 requestAnimationFrame(loop);

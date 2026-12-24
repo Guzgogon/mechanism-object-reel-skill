@@ -65,7 +65,7 @@ Skill ini bisa dipakai dengan dua cara, dan keduanya memakai angka yang sama.
 
 **Jalur A — prompt untuk Muse.** Hasilnya paket produksi: naskah, storyboard, prompt per-shot, daftar aset, rencana edit, QC. Cocok bila videonya akan dibuat model generatif. Mulai dari [`muse/MUSE-PROMPT.txt`](muse/MUSE-PROMPT.txt).
 
-**Jalur B — kode yang menggambar sendiri.** Hasilnya video yang benar-benar dirender: satu kanvas 720×1280, overlay ikut terekam, bisa direkam di browser. Kerangka yang sudah jadi ada di [`studio/`](studio/README.md) dengan satu episode utuh (pompa gigi, 48 detik, pola lima babak: hook → build → masalah → bukti → catch). Cocok bila butuh hasil yang bisa diulang persis.
+**Jalur B — kode yang menggambar sendiri.** Hasilnya video yang benar-benar dirender: satu kanvas 720×1280, overlay ikut terekam, bisa direkam di browser. Kerangka yang sudah jadi ada di [`studio/`](studio/README.md) dengan satu episode utuh (pompa gigi, 48 detik, pola lima babak: hook → build → masalah → bukti → catch). Enam gaya visual sudah tertanam dan bisa dipilih di halaman — Cel-shaded, Miniatur halus, X-Ray neon, Blueprint, Retro pixel, Industrial; rinciannya di [`studio/GAYA.md`](studio/GAYA.md). Cocok bila butuh hasil yang bisa diulang persis.
 
 Aturan yang tidak berubah di kedua jalur: satu video satu pertanyaan mekanis, satu aksi per shot, jumlah komponen konsisten, teks dari editor bukan dari generator, dan visual generatif tidak diklaim sebagai bukti pengujian fisik.
 
@@ -308,6 +308,20 @@ semi-transparent outer housing, clearly visible internal mechanism, restrained c
 ```
 
 Pilih satu preset utama. Jangan mencampur miniature, fotorealistik industri, dan blueprint dalam satu video tanpa alasan.
+
+#### Gaya yang sudah punya kode
+
+Untuk jalur kode, ketiga preset di atas sudah tersedia sebagai pilihan yang lebih rinci di [`studio/GAYA.md`](studio/GAYA.md):
+
+| Preset di sini | Gaya di studio | Catatan |
+|---|---|---|
+| Miniature studio | `mini` atau `cel` | `cel` bergaris tepi dan lebih terbaca di ponsel; `mini` lebih halus tanpa garis |
+| Technical studio | `industrial` | Kontras tinggi, logam kuningan dan baja |
+| X-ray schematic | `xray` | Latar gelap, casing selalu tembus, garis sian menyala |
+| — | `blueprint` | Untuk prinsip yang lebih penting daripada bentuk |
+| — | `retro` | Penggambaran setengah resolusi dan garis pindai |
+
+Gaya yang belum punya kode: soft clay, product commercial, hybrid footage + CGI, macro laboratory. Menambahkan keempatnya berarti mengubah mesin material, bukan menambah palet — sebutkan itu bila diminta, jangan diklaim sudah ada.
 
 ### 8. Gunakan formula prompt per-shot
 

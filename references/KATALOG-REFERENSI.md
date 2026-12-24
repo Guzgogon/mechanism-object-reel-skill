@@ -52,6 +52,8 @@ Cara memakai:
 | **Cut-paper/isometric** | Bentuk 2D/2.5D, layer kaku, gerak terbatas | Video ringan dengan produksi lebih sederhana |
 | **Macro laboratory** | Latar gelap/terang terkontrol, fokus ekstrem pada detail | Kontak mekanis, material, seal, dan permukaan |
 
+Catatan: enam gaya di atas sudah punya kode dan bisa dipilih di [`../studio/`](../studio/GAYA.md) — miniature (`cel`, `mini`), technical (`industrial`), x-ray (`xray`), blueprint (`blueprint`), dan pendekatan cut-paper lewat (`retro`). Empat yang belum: soft clay, product commercial, hybrid footage + CGI, macro laboratory; keempatnya butuh mesin material lain, bukan sekadar palet berbeda.
+
 ---
 
 ## C. Format Video

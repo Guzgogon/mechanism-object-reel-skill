@@ -8,9 +8,16 @@ Buka `studio/index.html` (atau tautan **Buka studio** di halaman depan), lalu te
 
 | Berkas | Isi |
 |---|---|
-| `index.html` | Kanvas, tombol Ulangi/Jeda/Rekam, kartu hasil, import map Three.js, penangkap error |
-| `main.js` | Scene, material toon, geometri pompa, kinematika dua gigi, partikel aliran, overlay, perekaman, hook `__engine` |
+| `index.html` | Kanvas, tombol Ulangi/Jeda/Rekam, pemilih gaya visual, kartu hasil, import map Three.js, penangkap error |
+| `main.js` | Scene, material toon, enam gaya visual, geometri pompa, kinematika dua gigi, partikel aliran, overlay, perekaman, hook `__engine` |
+| [`GAYA.md`](GAYA.md) | Enam gaya visual, cara satu gaya didefinisikan, dan empat gaya katalog yang belum ada |
 | [`../pola/pompa-gigi.md`](../pola/pompa-gigi.md) | Naskah episode lima babak untuk video ini, waktunya cocok dengan kode |
+
+## Gaya visual
+
+Enam gaya bisa dipilih langsung di halaman, di baris pil di bawah tombol: **Cel-shaded, Miniatur halus, X-Ray neon, Blueprint, Retro pixel, Industrial**. Dari kode: `window.__style('xray')`.
+
+Semua gaya memakai geometri dan timeline yang sama; yang berubah hanya palet, cahaya, garis tepi, latar, keterbukaan casing, dan olahan gambar. Rincian tiap gaya ada di [`GAYA.md`](GAYA.md). Menambah gaya baru berarti menambah satu entri di objek `STYLES` dan satu id di `STYLE_ORDER` — tombolnya muncul sendiri.
 
 ## Timeline
 
@@ -23,7 +30,7 @@ Buka `studio/index.html` (atau tautan **Buka studio** di halaman depan), lalu te
 | 17.0 | Buka | Casing depan menjadi transparan |
 | 19.5–27.5 | Masalah | **Kedua gigi berputar searah**; cairan berputar di tempat (warna amber) |
 | 28.5 | Benar | Arah gigi B dibalik; ruang di antara gigi mengecil |
-| 30.5 | Bukti | Aliran naik dari bawah ke atas, keluar lewat port atas |
+| 30.5 | Bukti | Aliran naik dari bawah ke atas, keluar lewat port atas; ujung busur ditarik ke mulut port |
 | 37.0 | | Putaran naik 1.6 → 3.6 rad/dtk |
 | 40.5–48.0 | Catch | Kartu keterbatasan "TAPI" + teaser episode berikutnya |
 | 46.6–48.0 | Fade | Fade ke hitam |
