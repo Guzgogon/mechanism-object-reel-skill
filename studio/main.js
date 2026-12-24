@@ -1203,6 +1203,33 @@ function activeStage(time) {
   return { stage: stage, alpha: alpha };
 }
 
+function drawShotBadge(cur, time) {
+  const start = cur.shot.t;
+  const end = cur.index + 1 < SHOTS.length ? SHOTS[cur.index + 1].t : CATCH_T;
+  const alpha = Math.min(1, (time - start) / 0.12) * Math.min(1, Math.max(0, (end - time) / 0.12));
+  if (alpha <= 0.01) return;
+
+  const total = String(SHOTS.length).padStart(2, '0');
+  const label = String(cur.index + 1).padStart(2, '0') + '/' + total + '  ' + cur.shot.name;
+  ctx.font = '700 11px ' + MONO;
+  const h = 30;
+  const w = ctx.measureText(label).width + 24;
+  const x = 28;
+  const y = 152;
+
+  ctx.globalAlpha = alpha;
+  roundRect(x, y, w, h, 8);
+  ctx.fillStyle = THEME.panel;
+  ctx.fill();
+  ctx.strokeStyle = THEME.chipBorder;
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+  ctx.fillStyle = THEME.accent;
+  ctx.textBaseline = 'middle';
+  ctx.fillText(label, x + 12, y + h / 2 + 1);
+  ctx.globalAlpha = 1;
+}
+
 const lowCanvas = document.createElement('canvas');
 lowCanvas.width = W / 2;
 lowCanvas.height = H / 2;
@@ -1233,9 +1260,17 @@ function drawOverlay(time) {
     drawSubtitle(step.step.sub, step.alpha);
   }
 
-  const stage = activeStage(time);
-  if (stage && stage.alpha > 0.01) {
-    drawSubtitle(stage.stage.sub, stage.alpha);
+  const shot = shotAt(time);
+  if (shot) {
+    drawShotBadge(shot, time);
+    const end = shot.index + 1 < SHOTS.length ? SHOTS[shot.index + 1].t : CATCH_T;
+    const a = Math.min(1, (time - shot.shot.t) / 0.18) * Math.min(1, Math.max(0, (end - time) / 0.18));
+    drawSubtitle(shot.shot.sub, a);
+  } else {
+    const stage = activeStage(time);
+    if (stage && stage.alpha > 0.01) {
+      drawSubtitle(stage.stage.sub, stage.alpha);
+    }
   }
 
   drawChips(time);
@@ -1380,12 +1415,92 @@ function buildSizeButtons() {
   });
 }
 
+/* ---------- kamera dan daftar shot ---------- */
+
+const DEFAULT_CAM = { pos: [6.2, 4.7, 10.0], look: [0, 1.45, 0], fov: 30 };
+
+/* Babak bukti dipecah jadi shot pendek: makro, potongan samping, dan kembali ke
+   bingkai utuh. Tiap shot satu kamera, satu gagasan — pola yang sama dengan
+   referensi yang dibedah, tetapi tanpa memindahkan objek sedikit pun. */
+const SHOTS = [
+  {
+    t: FLOW_T,
+    name: 'BUKTI',
+    sub: 'Dengan arah yang benar, cairan naik dari bawah ke atas.',
+    cam: { pos: [6.2, 4.7, 10.0], look: [0, 1.45, 0], fov: 30 }
+  },
+  {
+    t: 31.9,
+    name: 'KONTAK GIGI',
+    sub: 'Di tengah, kedua gigi mengunci dan jadi sekat.',
+    cam: { pos: [2.95, 3.65, 5.4], look: [0.05, 1.65, 0.2], fov: 30 }
+  },
+  {
+    t: 33.2,
+    name: 'RUANG MENYEMPIT',
+    sub: 'Ruang antar-gigi mengecil, cairan terdorong keluar.',
+    cam: { pos: [3.6, 4.3, 3.4], look: [0.55, 1.65, 0.15], fov: 30 }
+  },
+  {
+    t: 34.5,
+    name: 'SISI SEBERANG',
+    sub: 'Sisi seberang membuka celah dan menyedot cairan baru.',
+    cam: { pos: [-3.6, 4.3, 3.4], look: [-0.55, 1.65, 0.15], fov: 30 }
+  },
+  {
+    t: 35.6,
+    name: 'PORT MASUK',
+    sub: 'Cairan masuk dari port bawah.',
+    cam: { pos: [2.2, 2.2, 4.8], look: [0, 0.8, 0.55], fov: 30 }
+  },
+  {
+    t: 36.8,
+    name: 'ALIRAN',
+    sub: 'Aliran naik mengelilingi kedua gigi.',
+    cam: { pos: [-4.6, 1.9, 3.4], look: [0, 1.9, 0], fov: 32 }
+  },
+  {
+    t: 38.0,
+    name: 'PORT KELUAR',
+    sub: 'Keluar dari port atas, terus-menerus.',
+    cam: { pos: [2.4, 4.1, 5.0], look: [0, 2.5, 0.55], fov: 30 }
+  },
+  {
+    t: 39.2,
+    name: 'UTUH',
+    sub: 'Dua gigi, satu aliran, tanpa satu katup pun.',
+    cam: { pos: [6.2, 4.7, 10.0], look: [0, 1.45, 0], fov: 30 }
+  }
+];
+
+function shotAt(time) {
+  if (time < FLOW_T || time >= CATCH_T) return null;
+  let index = -1;
+  for (let i = 0; i < SHOTS.length; i++) {
+    if (time >= SHOTS[i].t) index = i;
+  }
+  if (index < 0) return null;
+  return { shot: SHOTS[index], index: index };
+}
+
+function applyCamera(time) {
+  const cur = shotAt(time);
+  const c = cur ? cur.shot.cam : DEFAULT_CAM;
+  camera.position.set(c.pos[0], c.pos[1], c.pos[2]);
+  if (camera.fov !== c.fov) {
+    camera.fov = c.fov;
+    camera.updateProjectionMatrix();
+  }
+  camera.lookAt(c.look[0], c.look[1], c.look[2]);
+}
+
 /* ---------- render ---------- */
 
 function renderOnce() {
   updateGears();
   updateCasing(state.t);
   updateFlow(state.t);
+  applyCamera(state.t);
   renderer.render(scene, camera);
   drawOverlay(state.t);
 }
@@ -1748,6 +1863,13 @@ window.__engine = function (time) {
     front: p(frontPlate),
     inlet: centerOf(inletPipe),
     outlet: centerOf(outletPipe),
+    shot: shotAt(state.t) ? shotAt(state.t).index + 1 : 0,
+    camera: [
+      Math.round(camera.position.x * 100) / 100,
+      Math.round(camera.position.y * 100) / 100,
+      Math.round(camera.position.z * 100) / 100
+    ],
+    fov: Math.round(camera.fov * 10) / 10,
     frontOpacity: Math.round((frontActive || MATS.front).opacity * 100) / 100,
     canvas: [CW, CH],
     scale: Math.round(SCALE * 100) / 100,

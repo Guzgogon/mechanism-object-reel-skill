@@ -46,6 +46,7 @@ Enam gaya pertama memakai material toon; tiga terakhir adalah jalur PBR — mate
 | 19.5–27.5 | Masalah | **Kedua gigi berputar searah**; cairan berputar di tempat (warna amber) |
 | 28.5 | Benar | Arah gigi B dibalik; ruang di antara gigi mengecil |
 | 30.5 | Bukti | Aliran naik dari bawah ke atas, keluar lewat port atas; ujung busur ditarik ke mulut port |
+| 30.5–40.5 | Bukti | **Delapan shot dipotong**, masing-masing dengan kamera sendiri: BUKTI (lebar) → KONTAK GIGI (makro) → RUANG MENYEMPIT (potret roda A) → SISI SEBERANG (potret roda B) → PORT MASUK → ALIRAN (samping) → PORT KELUAR → UTUH (lebar). Badge `01/08` … `08/08` dan subtitle per shot |
 | 37.0 | | Putaran naik 1.6 → 3.6 rad/dtk |
 | 40.5–48.0 | Catch | Kartu keterbatasan "TAPI" + teaser episode berikutnya |
 | 46.6–48.0 | Fade | Fade ke hitam |
@@ -97,9 +98,29 @@ Kerangka ini tidak terikat pada pompa gigi. Yang perlu diganti hanya:
 3. `speedA(time)` dan `speedB(time)` — rumus gerak; dua fungsi ini juga yang membuat babak masalah mungkin.
 4. `STEPS` dan `STAGES` — label, anchor 3D, dan subtitle.
 5. `updateFlow()` dan `flowMode()` — hanya jika ada aliran atau gaya yang tidak terlihat.
-6. Teks di `drawTitle` dan `drawEndCard` — janji, masalah, dan catch.
+6. `SHOTS` — daftar shot babak bukti: waktu mulai, nama, subtitle, dan kamera (`pos`, `look`, `fov`). Menambah shot berarti menambah satu entri; badge nomor dan lebar total menyesuaikan sendiri.
+7. Teks di `drawTitle` dan `drawEndCard` — janji, masalah, dan catch.
+
+Kamera tidak lagi satu sepanjang video: `applyCamera(time)` mengambil entri `SHOTS` yang aktif dan mengembalikan kamera ke `DEFAULT_CAM` di luar babak bukti. Kalau menambah shot, periksa dengan `__engine(t)` — nilai balik `shot`, `camera`, dan `fov` memberi tahu apakah potongannya terjadi di waktu yang benar.
 
 Kamera, overlay, perekaman, dan hook tidak perlu disentuh selama durasi tetap sekitar 48 detik dan aspek 9:16.
+
+## Babak bukti: delapan shot
+
+Sepuluh detik terakhir sebelum catch dipotong menjadi delapan shot pendek — satu kamera, satu gagasan, tanpa memindahkan objek sedikit pun. Ini yang mengubah "satu adegan mengajar" menjadi video yang disunting.
+
+| # | Nama | Kamera | Yang diperlihatkan |
+|---:|---|---|---|
+| 01 | BUKTI | lebar (6.2, 4.7, 10.0), fov 30 | pompa utuh, aliran naik |
+| 02 | KONTAK GIGI | (2.95, 3.65, 5.4), fov 30 | titik meshing, dua gigi mengunci |
+| 03 | RUANG MENYEMPIT | (3.6, 4.3, 3.4), fov 30 | potret roda A, celah mengecil |
+| 04 | SISI SEBERANG | (−3.6, 4.3, 3.4), fov 30 | potret roda B, celah membuka |
+| 05 | PORT MASUK | (2.2, 2.2, 4.8), fov 30 | mulut port bawah |
+| 06 | ALIRAN | (−4.6, 1.9, 3.4), fov 32 | potongan samping, partikel naik |
+| 07 | PORT KELUAR | (2.4, 4.1, 5.0), fov 30 | mulut port atas |
+| 08 | UTUH | lebar, fov 30 | kembali ke bingkai pembuka |
+
+Batasnya: shot 03 dan 04 adalah potret satu roda gigi; roda gigi kedua memang masuk dari tepi dan sebagian porosnya terpotong. Itu disengaja — bukan kesalahan, tetapi periksa lagi bila sudut kamera diubah.
 
 ## Yang belum diuji
 
